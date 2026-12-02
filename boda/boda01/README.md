@@ -25,7 +25,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Paleta | **Dusty Blue**: fondos azul empolvado, flores azules y blancas, eucalipto azulado, sello azul «BP» |
 | Fotos | carpeta `tarjeta/fotos/`: `portada.jpg` y `foto-01.jpg` … `foto-12.jpg` (pendientes) |
 | Hora, ciudad, lugares, direcciones e itinerario | **por confirmar** |
-| Música | pendiente: falta `tarjeta/musica.mp3` |
+| Música | «Dernière Danse» (Indila), `tarjeta/musica.mp3`, 5,1 MB: suena al abrir el sobre |
 
 ### Pendiente para que funcione
 1. Correr **una vez** [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa a `boda01` los invitados que ya existían y liga el usuario del panel a `boda01`. Mientras no se corra, el panel no deja entrar y la tarjeta no puede guardar confirmaciones.
