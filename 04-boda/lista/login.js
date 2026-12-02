@@ -41,6 +41,25 @@
     }
     const form = $('#loginForm');
     const btn = $('#btnEntrar');
+
+    /* Mostrar / ocultar la contraseña (por si se escribió mal). */
+    const ver = $('#verPass');
+    ver.addEventListener('click', () => {
+      const mostrar = $('#pass').type === 'password';
+      $('#pass').type = mostrar ? 'text' : 'password';
+      ver.classList.toggle('visible', mostrar);
+      ver.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+      ver.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      ver.title = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
+      $('#pass').focus();
+    });
+    /* Al enviar, vuelve a ocultarse (y el navegador puede guardarla). */
+    form.addEventListener('submit', () => {
+      $('#pass').type = 'password';
+      ver.classList.remove('visible');
+      ver.setAttribute('aria-pressed', 'false');
+      ver.setAttribute('aria-label', 'Mostrar contraseña');
+    });
     $('#email').focus();
 
     if (!window.supabase) { error('No se pudo cargar Supabase. Revisa la conexión.'); return; }

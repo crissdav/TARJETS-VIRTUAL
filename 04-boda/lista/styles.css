@@ -86,6 +86,19 @@ textarea.input { resize: vertical; font-size: 17px; }
 .login-ico { width: 72px; height: 72px; margin: 0 auto 12px; display: block; }
 .login-titulo { font-family: var(--f-script); font-weight: 400; font-size: 47px; color: var(--bosque); line-height: 1.2; margin-top: 4px; }
 .login-sub { font-family: var(--f-titulo); font-style: italic; font-size: 21.5px; color: var(--suave); }
+.pass-wrap { position: relative; }
+.pass-wrap .input { padding-right: 54px; }
+.ver-pass {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border: 0; border-radius: 10px; background: none;
+  color: var(--suave); display: grid; place-items: center;
+}
+.ver-pass:hover, .ver-pass.visible { color: var(--salvia-osc); }
+.ver-pass:focus-visible { outline: 2px solid var(--salvia); }
+.ver-pass svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ver-pass .ojo-cerrado { display: none; }
+.ver-pass.visible .ojo-abierto { display: none; }
+.ver-pass.visible .ojo-cerrado { display: block; }
 .login-error { color: var(--no); font-size: 17px; margin-top: 12px; min-height: 1.4em; }
 
 /* ── Página ── */
