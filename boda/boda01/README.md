@@ -16,7 +16,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Evento | `boda01` |
 | Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
 | Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
-| Usuarios del panel | `bianca&pedro01@gmail.com` (los novios) y `lista_boda01@gmail.com` (administración), ambos con `app_metadata` `{"panel":"boda","evento":"boda01"}`. Son solo para iniciar sesión: no se verifican ni reciben correos |
+| Usuarios del panel | `biancaypedro01@gmail.com` (los novios) y `lista_boda01@gmail.com` (administración), ambos con `app_metadata` `{"panel":"boda","evento":"boda01"}`. Son solo para iniciar sesión: no se verifican ni reciben correos |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
@@ -34,19 +34,19 @@ Están en **`credenciales.local.md`**, dentro de esta carpeta y **solo en la com
 
 | Usuario del panel | Para quién |
 |---|---|
-| `bianca&pedro01@gmail.com` | los novios |
+| `biancaypedro01@gmail.com` | los novios |
 | `lista_boda01@gmail.com` | administración |
 
 ### Configuración en Supabase (una sola vez, en este orden)
 Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboard.
 
 1. **Crear el usuario de los novios:** Authentication → Users → **Add user** → **Create new user**.
-   - Email: `bianca&pedro01@gmail.com`
+   - Email: `biancaypedro01@gmail.com`
    - Password: la de `credenciales.local.md`
    - Marcar **Auto Confirm User** → **Create user**.
 2. **Correr la migración:** SQL Editor → New query → pegar todo [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) → **Run**. Hace todo lo demás:
    - Agrega la columna `evento` y pasa a `boda01` los invitados que ya existían.
-   - Liga `bianca&pedro01@gmail.com` y `lista_boda01@gmail.com` a `boda01`.
+   - Liga `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` a `boda01`.
    - Deja los nombres únicos por boda, las reglas de seguridad (RLS) por boda y la función `boda_registrar` con `p_evento`.
 3. **Comprobar:** el resultado del paso 2 debe listar los dos usuarios con `evento = boda01`.
 4. **Ya está hecho, no hay que repetirlo:** la tabla `boda_invitados`, las funciones de la tarjeta (`schema.sql`), la extensión `unaccent`, las claves en `datos.js` y `config.js`, y el registro público desactivado.
