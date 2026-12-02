@@ -73,11 +73,15 @@ La anon key es pública por diseño. La tabla tiene RLS: sin sesión de los novi
 
 ## Probar en local
 
+Desde la carpeta de esta boda (`boda/boda01`):
+
 ```bash
-npx serve 04-boda
-# tarjeta: http://localhost:3000/tarjeta/
-# panel:   http://localhost:3000/lista/
+python -m http.server 8080
+# tarjeta: http://localhost:8080/tarjeta/
+# panel:   http://localhost:8080/lista/
 ```
+
+(o `npx serve .` → puerto 3000). Usa la base real de Supabase: lo que confirmes o agregues en local queda guardado en boda01.
 
 ## Archivos
 
