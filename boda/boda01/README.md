@@ -27,10 +27,36 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Hora, ciudad, lugares, direcciones e itinerario | **por confirmar** |
 | Música | «Dernière Danse» (Indila), `tarjeta/musica.mp3`, 5,1 MB: suena al abrir el sobre |
 
+### 🔐 Credenciales
+Están en **`credenciales.local.md`**, dentro de esta carpeta y **solo en la computadora del administrador**. Ese archivo está en `.gitignore` (`*.local.md`), así que nunca se sube.
+
+> ⚠️ El repositorio de GitHub es **público**: nunca escribas contraseñas en el README ni en ningún archivo que se suba. Quien tenga la contraseña del panel ve a todos los invitados, con sus teléfonos y mensajes.
+
+| Usuario del panel | Para quién |
+|---|---|
+| `bianca&pedro01@gmail.com` | los novios |
+| `lista_boda01@gmail.com` | administración |
+
+### Configuración en Supabase (una sola vez, en este orden)
+Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboard.
+
+1. **Crear el usuario de los novios:** Authentication → Users → **Add user** → **Create new user**.
+   - Email: `bianca&pedro01@gmail.com`
+   - Password: la de `credenciales.local.md`
+   - Marcar **Auto Confirm User** → **Create user**.
+2. **Correr la migración:** SQL Editor → New query → pegar todo [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) → **Run**. Hace todo lo demás:
+   - Agrega la columna `evento` y pasa a `boda01` los invitados que ya existían.
+   - Liga `bianca&pedro01@gmail.com` y `lista_boda01@gmail.com` a `boda01`.
+   - Deja los nombres únicos por boda, las reglas de seguridad (RLS) por boda y la función `boda_registrar` con `p_evento`.
+3. **Comprobar:** el resultado del paso 2 debe listar los dos usuarios con `evento = boda01`.
+4. **Ya está hecho, no hay que repetirlo:** la tabla `boda_invitados`, las funciones de la tarjeta (`schema.sql`), la extensión `unaccent`, las claves en `datos.js` y `config.js`, y el registro público desactivado.
+
+Para cambiar la contraseña más adelante: Authentication → Users → el usuario → **Reset password** / **Update user**.
+
 ### Pendiente para que funcione
-1. Correr **una vez** [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa a `boda01` los invitados que ya existían y liga el usuario del panel a `boda01`. Mientras no se corra, el panel no deja entrar y la tarjeta no puede guardar confirmaciones.
+1. Hacer la **configuración en Supabase** de arriba.
 2. En Vercel, crear los proyectos `boda-bianca-pedro` (Root Directory `boda/boda01/tarjeta`) y `boda-bianca-pedro-lista` (`boda/boda01/lista`).
-3. Completar en `tarjeta/datos.js` la hora, la ciudad, los lugares (con enlace de Google Maps), el itinerario y la música.
+3. Completar en `tarjeta/datos.js` la hora, la ciudad, los lugares (con enlace de Google Maps) y el itinerario. Copiar las fotos en `tarjeta/fotos/`.
 
 ## Cómo funciona
 

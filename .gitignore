@@ -1,1 +1,4 @@
-﻿03/tarjeta-vercel.zip
+03/tarjeta-vercel.zip
+
+# Credenciales locales: NUNCA se suben (el repositorio es público)
+*.local.md
