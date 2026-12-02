@@ -799,7 +799,7 @@
       const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
       const W = doc.internal.pageSize.getWidth();
       const H = doc.internal.pageSize.getHeight();
-      const VERDE = [95, 111, 82], OSC = [47, 62, 52], ORO = [184, 151, 90];
+      const VERDE = [91, 118, 144], OSC = [46, 66, 88], ORO = [184, 151, 90];
       const orden = items.slice().sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
       const lista = orden.filter(i => i.estado !== 'no_asiste');
       const noVan = orden.filter(i => i.estado === 'no_asiste');

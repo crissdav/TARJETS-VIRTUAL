@@ -31,14 +31,14 @@ window.Flora = (function () {
       paradas.forEach(([o, c, op]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op == null ? 1 : op }, g));
     };
     // Pétalos: base oscura → punta clara (rubor)
-    lineal('fl-p1', [[0, '#C98C88'], [.55, '#EBC3BC'], [1, '#FBEDE8']]);
-    lineal('fl-p2', [[0, '#B8726F'], [.6, '#E2AEA7'], [1, '#F6DDD7']]);
-    lineal('fl-p3', [[0, '#9E5A5A'], [.7, '#D29790'], [1, '#EFCAC3']]);
+    lineal('fl-p1', [[0, '#7F98B2'], [.55, '#BACBDB'], [1, '#EDF2F7']]);
+    lineal('fl-p2', [[0, '#6D87A2'], [.6, '#AABDD0'], [1, '#E3EBF3']]);
+    lineal('fl-p3', [[0, '#58718C'], [.7, '#94AAC0'], [1, '#D6E1EC']]);
     // Pétalos marfil (rosa blanca)
     lineal('fl-b1', [[0, '#D8C7AE'], [.55, '#F3EADB'], [1, '#FFFCF6']]);
     lineal('fl-b2', [[0, '#C9B596'], [.6, '#EADFCB'], [1, '#FBF6EC']]);
     lineal('fl-b3', [[0, '#B49E7C'], [.7, '#E0D2BA'], [1, '#F6EEDF']]);
-    radial('fl-centro', [[0, '#7E3F45'], [.7, '#A9606A'], [1, '#C98C88']]);
+    radial('fl-centro', [[0, '#3E5670'], [.7, '#5F7A96'], [1, '#7F98B2']]);
     radial('fl-centro-b', [[0, '#9C8461'], [.7, '#C8B28E'], [1, '#E3D5BD']]);
     // Hojas
     lineal('fl-hoja', [[0, '#A9BB98'], [.5, '#86997A'], [1, '#5E7154']], 1, 0, 0, 0);
@@ -47,7 +47,7 @@ window.Flora = (function () {
     radial('fl-baya', [[0, '#E9D7B8'], [.5, '#B8975A'], [1, '#7D6233']], '35%', '30%', '70%');
     radial('fl-sombra', [[0, '#3A2E2A', .28], [1, '#3A2E2A', 0]]);
     // Lacre
-    radial('fl-lacre', [[0, '#93A684'], [.55, '#617357'], [1, '#3E4C36']], '36%', '30%', '75%');
+    radial('fl-lacre', [[0, '#9DB3C8'], [.55, '#5F7B96'], [1, '#3B5068']], '36%', '30%', '75%');
     radial('fl-brillo', [[0, '#FFFFFF', .55], [1, '#FFFFFF', 0]]);
     document.body.prepend(svg);
   }
@@ -61,7 +61,7 @@ window.Flora = (function () {
 
   function rosa(g, cx, cy, r, rnd, blanca) {
     const p = blanca ? 'fl-b' : 'fl-p';
-    const borde = blanca ? '#A8916C' : '#9E5A5A';
+    const borde = blanca ? '#A8916C' : '#58718C';
     const grp = el('g', { transform: `translate(${r1(cx)} ${r1(cy)}) rotate(${r1(rnd() * 360)})` }, g);
     el('circle', { r: r1(r * 1.25), cx: r1(r * .12), cy: r1(r * .18), fill: 'url(#fl-sombra)' }, grp);
     const capas = [
@@ -84,14 +84,14 @@ window.Flora = (function () {
     el('circle', { r: r1(r * .16), fill: `url(#${blanca ? 'fl-centro-b' : 'fl-centro'})` }, grp);
     el('path', {
       d: `M0 ${r1(-r * .1)} a${r1(r * .1)} ${r1(r * .1)} 0 1 1 ${r1(-r * .08)} ${r1(r * .12)} a${r1(r * .06)} ${r1(r * .06)} 0 1 1 ${r1(r * .06)} ${r1(-r * .07)}`,
-      fill: 'none', stroke: blanca ? '#8A7350' : '#6E3138', 'stroke-opacity': .55, 'stroke-width': .8
+      fill: 'none', stroke: blanca ? '#8A7350' : '#344A62', 'stroke-opacity': .55, 'stroke-width': .8
     }, grp);
   }
 
   function capullo(g, x, y, ang, r, blanca) {
     const grp = el('g', { transform: `translate(${r1(x)} ${r1(y)}) rotate(${r1(ang)})` }, g);
     el('path', { d: `M0 0 Q${r1(r * .2)} ${r1(r * 1.2)} 0 ${r1(r * 2.4)}`, fill: 'none', stroke: '#6E7F63', 'stroke-width': 1.6 }, grp);
-    el('path', { d: petalo(r * 1.5, r * 1.3), transform: `translate(0 ${r1(-r * .1)})`, fill: blanca ? 'url(#fl-b2)' : 'url(#fl-p2)', stroke: '#9E5A5A', 'stroke-opacity': .3, 'stroke-width': .6 }, grp);
+    el('path', { d: petalo(r * 1.5, r * 1.3), transform: `translate(0 ${r1(-r * .1)})`, fill: blanca ? 'url(#fl-b2)' : 'url(#fl-p2)', stroke: '#58718C', 'stroke-opacity': .3, 'stroke-width': .6 }, grp);
     el('path', { d: petalo(r * 1.2, r * .9), transform: `translate(${r1(-r * .25)} 0) rotate(-14)`, fill: blanca ? 'url(#fl-b3)' : 'url(#fl-p3)', 'fill-opacity': .9 }, grp);
     el('path', { d: petalo(r * .9, r * .55), transform: `translate(${r1(-r * .3)} ${r1(r * .15)}) rotate(-38)`, fill: 'url(#fl-hoja2)' }, grp);
     el('path', { d: petalo(r * .9, r * .55), transform: `translate(${r1(r * .3)} ${r1(r * .15)}) rotate(38)`, fill: 'url(#fl-hoja2)' }, grp);
@@ -267,11 +267,11 @@ window.Flora = (function () {
     el('ellipse', { cx: 3, cy: 5, rx: 52, ry: 50, fill: '#000', opacity: .22, filter: 'blur(3px)' }, svg);
     el('path', { d: d + 'Z', fill: 'url(#fl-lacre)' }, svg);
     // Hundimiento del sello (anillo con relieve)
-    el('circle', { r: 36, fill: 'none', stroke: '#2F3A29', 'stroke-opacity': .45, 'stroke-width': 3, transform: 'translate(1 1.4)' }, svg);
-    el('circle', { r: 36, fill: 'none', stroke: '#C7D3B9', 'stroke-opacity': .45, 'stroke-width': 1.6, transform: 'translate(-.8 -1)' }, svg);
-    el('circle', { r: 34, fill: '#56684C', 'fill-opacity': .35 }, svg);
+    el('circle', { r: 36, fill: 'none', stroke: '#26364A', 'stroke-opacity': .45, 'stroke-width': 3, transform: 'translate(1 1.4)' }, svg);
+    el('circle', { r: 36, fill: 'none', stroke: '#C9D6E3', 'stroke-opacity': .45, 'stroke-width': 1.6, transform: 'translate(-.8 -1)' }, svg);
+    el('circle', { r: 34, fill: '#536D87', 'fill-opacity': .35 }, svg);
     // Ramitas grabadas alrededor
-    const grab = el('g', { fill: 'none', stroke: '#2F3A29', 'stroke-opacity': .4, 'stroke-width': 1.1 }, svg);
+    const grab = el('g', { fill: 'none', stroke: '#26364A', 'stroke-opacity': .4, 'stroke-width': 1.1 }, svg);
     [[-1, 1], [1, -1]].forEach(([sx]) => {
       el('path', { d: `M${sx * 6} 26 Q${sx * 24} 20 ${sx * 28} 2`, transform: 'translate(.6 .8)' }, grab);
       for (let k = 0; k < 4; k++) {
@@ -287,9 +287,9 @@ window.Flora = (function () {
       }, svg);
       t.textContent = iniciales;
     };
-    txt(1.1, 1.3, '#26301F', .6);
-    txt(-.7, -.8, '#D6E0C9', .55);
-    txt(0, 0, '#64775A', 1);
+    txt(1.1, 1.3, '#1F2D3D', .6);
+    txt(-.7, -.8, '#D7E2EC', .55);
+    txt(0, 0, '#62809C', 1);
     // Brillo de la cera
     el('ellipse', { cx: -18, cy: -24, rx: 20, ry: 11, transform: 'rotate(-30 -18 -24)', fill: 'url(#fl-brillo)' }, svg);
     return svg;

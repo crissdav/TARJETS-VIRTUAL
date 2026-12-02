@@ -1,9 +1,9 @@
 :root {
   --marfil: #F7F3EC;
   --papel: #FFFDF9;
-  --salvia: #8A9A7B;
-  --salvia-osc: #5F6F52;
-  --bosque: #2F3E34;
+  --salvia: #8FA6BC;
+  --salvia-osc: #5B7690;
+  --bosque: #2E4258;
   --oro: #B8975A;
   --texto: #3A3A35;
   --suave: #75726A;
@@ -14,7 +14,7 @@
   --no-fondo: #F7E6E3;
   --pend: #8A6A1E;
   --pend-fondo: #F6EED9;
-  --sombra: 0 6px 20px rgba(47, 62, 52, .07);
+  --sombra: 0 6px 20px rgba(46, 66, 88, .07);
   --f-titulo: 'Cormorant Garamond', Georgia, serif;
   --f-script: 'Great Vibes', cursive;
   --f-sans: 'Montserrat', system-ui, sans-serif;
@@ -57,7 +57,7 @@ button { font: inherit; cursor: pointer; }
   font: inherit; color: var(--texto); background: #fff;
   border: 1px solid var(--linea); border-radius: 10px;
 }
-.input:focus { outline: none; border-color: var(--salvia); box-shadow: 0 0 0 3px rgba(138, 154, 123, .2); }
+.input:focus { outline: none; border-color: var(--salvia); box-shadow: 0 0 0 3px rgba(143, 166, 188, .2); }
 .input.con-error { border-color: var(--no); }
 .campo-error { margin: -6px 0 14px; padding: 9px 12px; border-radius: 10px; background: var(--no-fondo); color: var(--no); font-size: 15px; font-weight: 500; }
 textarea.input { resize: vertical; font-size: 17px; }
@@ -143,7 +143,7 @@ textarea.input { resize: vertical; font-size: 17px; }
 .btn-confirmar:hover { background: #22663F; border-color: #22663F; }
 .btn-confirmado { background: var(--ok-fondo); border-color: rgba(46, 125, 79, .35); color: var(--ok); font-weight: 600; }
 .btn-confirmado:hover { background: #d6eadd; color: var(--ok); border-color: var(--ok); }
-.btn-editar { background: var(--papel); color: var(--salvia-osc); border-color: rgba(95, 111, 82, .35); }
+.btn-editar { background: var(--papel); color: var(--salvia-osc); border-color: rgba(91, 118, 144, .35); }
 .btn-editar:hover { background: var(--salvia-osc); color: #fff; border-color: var(--salvia-osc); }
 .inv-invitar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 14px; color: var(--suave); padding: 8px 10px; background: var(--marfil); border-radius: 10px; }
 .inv-invitar > span { font-weight: 600; }
@@ -160,7 +160,7 @@ textarea.input { resize: vertical; font-size: 17px; }
 .vacio h2 { font-family: var(--f-script); font-weight: 400; font-size: 42.5px; color: var(--bosque); }
 
 /* ── Modales ── */
-.modal { position: fixed; inset: 0; z-index: 40; background: rgba(47, 62, 52, .45); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+.modal { position: fixed; inset: 0; z-index: 40; background: rgba(46, 66, 88, .45); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
 .modal-caja { width: 100%; max-width: 520px; background: var(--papel); border-radius: 16px; padding: 22px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2); }
 .modal-caja h2 { font-family: var(--f-titulo); font-size: 31px; color: var(--bosque); margin-bottom: 14px; }
 .modal-botones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }

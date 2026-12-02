@@ -272,7 +272,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 /* ── Regalos ── */
 .regalos { display: grid; gap: 18px; }
 .regalo h3 { font-size: 29px; color: var(--bosque); margin-bottom: 4px; }
-.regalo p { color: var(--suave); word-break: break-word; }
+.regalo p { color: var(--suave); word-break: break-word; font-variant-numeric: lining-nums tabular-nums; }
 .regalo .btn { margin-top: 14px; min-height: 40px; padding: 8px 20px; font-size: 16.5px; }
 
 /* ── Confirmar ── */

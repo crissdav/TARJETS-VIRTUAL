@@ -59,7 +59,7 @@ window.BODA = {
   DRESS_CODE: 'Formal',
   DRESS_TEXTO: 'Damas: vestido largo o de cóctel. Caballeros: terno y corbata.',
   /* Colores sugeridos (puedes poner los que quieras) y la nota final. */
-  DRESS_COLORES: ['#8A9A7B', '#C9A9A6', '#B8975A', '#5E6B73', '#E8DCC8'],
+  DRESS_COLORES: ['#8FA6BC', '#B9C9D8', '#5B7690', '#2E4258', '#E8DCC8'],
   DRESS_NOTA: 'El color blanco está reservado para la novia.',
 
   /* Regalos. Deja la lista vacía [] para ocultar la sección. */

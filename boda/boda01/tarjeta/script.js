@@ -716,7 +716,7 @@
     const x0 = Math.round((W - celda * n) / 2);
     ctx.fillStyle = '#fff';
     ctx.fillRect(x0 - 16, pad - 16, celda * n + 32, celda * n + 32);
-    ctx.fillStyle = '#2F3E34';
+    ctx.fillStyle = '#2E4258';
     for (let f = 0; f < n; f++) {
       for (let c = 0; c < n; c++) {
         if (qr.isDark(f, c)) ctx.fillRect(x0 + c * celda, pad + f * celda, celda, celda);
@@ -724,10 +724,10 @@
     }
     const yTxt = pad + celda * n + 60;
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#2F3E34';
+    ctx.fillStyle = '#2E4258';
     ctx.font = '600 34px Georgia, serif';
     ctx.fillText(recortar(ctx, r.nombre, W - 80), W / 2, yTxt);
-    ctx.fillStyle = '#5F6F52';
+    ctx.fillStyle = '#5B7690';
     ctx.font = '24px Georgia, serif';
     ctx.fillText((r.personas === 1 ? '1 persona' : r.personas + ' personas') + ' · ' + D.NOVIA + ' & ' + D.NOVIO, W / 2, yTxt + 42);
 
