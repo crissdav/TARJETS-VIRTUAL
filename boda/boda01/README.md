@@ -16,7 +16,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Evento | `boda01` |
 | Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
 | Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
-| Usuarios del panel | `biancaypedro01@gmail.com` (los novios) y `lista_boda01@gmail.com` (administración), ambos con `app_metadata` `{"panel":"boda","evento":"boda01"}`. Son solo para iniciar sesión: no se verifican ni reciben correos |
+| Usuario del panel | `biancaypedro01@gmail.com` (`app_metadata` `{"panel":"boda","evento":"boda01"}`). Solo para iniciar sesión: no se verifica ni recibe correos |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
@@ -34,8 +34,7 @@ Están en **`credenciales.local.md`**, dentro de esta carpeta y **solo en la com
 
 | Usuario del panel | Para quién |
 |---|---|
-| `biancaypedro01@gmail.com` | los novios |
-| `lista_boda01@gmail.com` | administración |
+| `biancaypedro01@gmail.com` | los novios (único acceso) |
 
 ### Configuración en Supabase (una sola vez, en este orden)
 Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboard.
@@ -46,17 +45,18 @@ Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboar
    - Marcar **Auto Confirm User** → **Create user**.
 2. **Correr la migración:** SQL Editor → New query → pegar todo [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) → **Run**. Hace todo lo demás:
    - Agrega la columna `evento` y pasa a `boda01` los invitados que ya existían.
-   - Liga `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` a `boda01`.
+   - Liga `biancaypedro01@gmail.com` a `boda01` y quita el acceso a `lista_boda01@gmail.com`, que ya no se usa.
    - Deja los nombres únicos por boda, las reglas de seguridad (RLS) por boda y la función `boda_registrar` con `p_evento`.
-3. **Comprobar:** el resultado del paso 2 debe listar los dos usuarios con `evento = boda01`.
+3. **Comprobar:** el resultado del paso 2 debe listar solo `biancaypedro01@gmail.com` con `evento = boda01`.
+
+✅ **Estado:** usuario creado y migración aplicada (columna `evento`, reglas por boda y `boda_registrar` con `p_evento`). Falta solo quitar el acceso a `lista_boda01@gmail.com` (ver el SQL en [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql), paso 3).
 4. **Ya está hecho, no hay que repetirlo:** la tabla `boda_invitados`, las funciones de la tarjeta (`schema.sql`), la extensión `unaccent`, las claves en `datos.js` y `config.js`, y el registro público desactivado.
 
 Para cambiar la contraseña más adelante: Authentication → Users → el usuario → **Reset password** / **Update user**.
 
 ### Pendiente para que funcione
-1. Hacer la **configuración en Supabase** de arriba.
-2. En Vercel, crear los proyectos `boda-bianca-pedro` (Root Directory `boda/boda01/tarjeta`) y `boda-bianca-pedro-lista` (`boda/boda01/lista`).
-3. Completar en `tarjeta/datos.js` la hora, la ciudad, los lugares (con enlace de Google Maps) y el itinerario. Copiar las fotos en `tarjeta/fotos/`.
+1. En Vercel, crear los proyectos `boda-bianca-pedro` (Root Directory `boda/boda01/tarjeta`) y `boda-bianca-pedro-lista` (`boda/boda01/lista`).
+2. Completar en `tarjeta/datos.js` la hora, la ciudad, los lugares (con enlace de Google Maps) y el itinerario. Copiar las fotos en `tarjeta/fotos/`.
 
 ## Cómo funciona
 
