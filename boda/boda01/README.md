@@ -53,7 +53,7 @@ Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboar
 
 ✅ **Estado:** migración aplicada (columna `evento`, reglas por boda y `boda_registrar` con `p_evento`).
 
-**Cambio a un solo correo:** crear `listaboda.tarjetas@gmail.com` (Add user, Auto Confirm) y correr [`../acceso-un-correo.sql`](../acceso-un-correo.sql). Así `listaboda.tarjetas@gmail.com` entra a todas las bodas, y `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` dejan de tener acceso.
+✅ **Un solo correo, aplicado:** `listaboda.tarjetas@gmail.com` entra a todas las bodas ([`../acceso-un-correo.sql`](../acceso-un-correo.sql)). `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` ya no tienen acceso.
 4. **Ya está hecho, no hay que repetirlo:** la tabla `boda_invitados`, las funciones de la tarjeta (`schema.sql`), la extensión `unaccent`, las claves en `datos.js` y `config.js`, y el registro público desactivado.
 
 Para cambiar la contraseña más adelante: Authentication → Users → el usuario → **Reset password** / **Update user**.

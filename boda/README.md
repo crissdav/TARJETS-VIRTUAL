@@ -21,8 +21,8 @@ Todas las bodas usan **el mismo proyecto de Supabase** y la **misma tabla** (`bo
 
 > ✅ **Ya aplicada:** se corrió [`migracion-varias-bodas.sql`](migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa los invitados existentes a `boda01` y liga `biancaypedro01@gmail.com` a `boda01` (crear antes ese usuario en Authentication → Users). Para las bodas nuevas no hace falta volver a correrla.
 
-## Acceso con un solo correo (una vez)
-Para activar `listaboda.tarjetas@gmail.com` en todas las bodas:
+## Acceso con un solo correo ✅ (ya aplicado)
+Para activar `listaboda.tarjetas@gmail.com` en todas las bodas se hizo una vez:
 1. Supabase → **Authentication → Users → Add user**: `listaboda.tarjetas@gmail.com`, su contraseña, **Auto Confirm User**.
 2. **SQL Editor**: correr [`acceso-un-correo.sql`](acceso-un-correo.sql). Habilita `evento: "*"` en las reglas, da acceso a `listaboda.tarjetas@gmail.com` y quita el acceso a los correos anteriores.
 
