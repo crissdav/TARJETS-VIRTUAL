@@ -13,7 +13,7 @@ window.BODA_PANEL = {
   FECHA_TEXTO: 'Sábado 16 de enero de 2027',
 
   /* Minutos sin usar el panel antes de cerrar la sesión. */
-  INACTIVIDAD_MIN: 30,
+  INACTIVIDAD_MIN: 15,
 
   /* Dirección pública de la tarjeta en Vercel (termina en /). */
   TARJETA_URL: 'https://boda-bianca-pedro.vercel.app/',

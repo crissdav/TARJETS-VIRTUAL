@@ -87,7 +87,7 @@ Para cambiar la contraseña más adelante: Authentication → Users → el usuar
 - **Escanear pase:** en la puerta, con la cámara del celular, muestra el invitado, sus acompañantes y los mismos botones por persona. Avisa si el pase ya se usó o si la persona no había confirmado.
 - **Contadores en vivo:** invitaciones, pases, asistirán, no asistirán, sin responder y ya ingresaron. La lista se actualiza cada 15 s.
 - **Exportar:** CSV (incluye quiénes ingresaron) y PDF (asistentes y «No asistirán» por separado).
-- **Seguridad:** junto a «En vivo» se ve el contador **«🔒 Sesión: mm:ss»**; la sesión se cierra tras **30 minutos sin usar el panel** (`INACTIVIDAD_MIN` en `lista/config.js`), con aviso 1 minuto antes. También se cierra al volver después de ese tiempo con la pestaña cerrada. Solo entra un usuario con `panel = boda` y `evento = boda01`.
+- **Seguridad:** junto a «En vivo» se ve el contador **«🔒 Sesión: mm:ss»**; la sesión se cierra tras **15 minutos sin usar el panel** (`INACTIVIDAD_MIN: 15` en `lista/config.js`), con aviso 1 minuto antes. También se cierra al volver después de ese tiempo con la pestaña cerrada. Solo entra un usuario con `panel = boda` y `evento = boda01`.
 
 ### Datos por confirmar
 Mientras falten datos, la tarjeta no muestra nada inventado:
@@ -114,7 +114,7 @@ Mientras falten datos, la tarjeta no muestra nada inventado:
 **`lista/config.js`**:
 - `EVENTO: 'boda01'`, `NOVIOS`, `FECHA_TEXTO`.
 - `TARJETA_URL`: `https://boda-bianca-pedro.vercel.app/`, que se usa para armar los enlaces personales.
-- `INACTIVIDAD_MIN`: 30.
+- `INACTIVIDAD_MIN`: 15.
 - `MENSAJE`: texto de la invitación por WhatsApp (`{nombre}`, `{pases}`, `{enlace}`).
 
 ## Diseño y animaciones (tarjeta)
