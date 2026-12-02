@@ -459,6 +459,46 @@
     if (texto) $('#eNombre').focus();
   }
 
+  /* ── Selectores con − / + (pases y personas) ── */
+  function limitesDe(input) {
+    let min = Number(input.min) || 0;
+    let max = Number(input.max) || 30;
+    if (input.id === 'eAsistentes') {
+      /* No más personas que pases; si asistirá, al menos 1. */
+      max = Math.max(1, parseInt($('#ePases').value, 10) || 1);
+      min = $('#eEstado').value === 'asiste' ? 1 : 0;
+    }
+    return { min, max };
+  }
+  function fijarValor(input, valor) {
+    const { min, max } = limitesDe(input);
+    let v = parseInt(valor, 10);
+    if (isNaN(v)) v = min;
+    input.value = String(Math.min(max, Math.max(min, v)));
+  }
+  function ajustarSteppers() {
+    ['ePases', 'eAsistentes'].forEach(id => fijarValor($('#' + id), $('#' + id).value));
+    document.querySelectorAll('.stepper-btn').forEach(b => {
+      const input = $('#' + b.dataset.para);
+      const { min, max } = limitesDe(input);
+      const v = parseInt(input.value, 10) || 0;
+      b.disabled = Number(b.dataset.paso) < 0 ? v <= min : v >= max;
+    });
+  }
+  function iniciarSteppers() {
+    document.querySelectorAll('.stepper-btn').forEach(b => b.addEventListener('click', () => {
+      const input = $('#' + b.dataset.para);
+      fijarValor(input, (parseInt(input.value, 10) || 0) + Number(b.dataset.paso));
+      ajustarSteppers();
+    }));
+    ['ePases', 'eAsistentes'].forEach(id => {
+      const input = $('#' + id);
+      /* Mientras escribe se deja vacío; al salir del campo se corrige (mínimo 1 en pases). */
+      input.addEventListener('input', () => { if (input.value !== '') ajustarSteppers(); });
+      input.addEventListener('blur', ajustarSteppers);
+    });
+  }
+
   function abrirEditar(i) {
     editando = i || null;
     errorNombre('');
@@ -470,6 +510,7 @@
     $('#eAsistentes').value = i ? i.asistentes : 0;
     $('#eAcomp').value = i ? acompDe(i).join('\n') : '';
     $('#eRespuesta').hidden = !i;
+    ajustarSteppers();
     abrir('#mEditar');
     $('#eNombre').focus();
   }
@@ -477,6 +518,7 @@
   async function guardarEditar(e) {
     e.preventDefault();
     const nombre = $('#eNombre').value.trim().replace(/\s+/g, ' ');
+    ajustarSteppers();
     const pases = Math.min(30, Math.max(1, parseInt($('#ePases').value, 10) || 1));
     const telefono = $('#eTelefono').value.trim() || null;
     const acompanantes = $('#eAcomp').value.split(/\r?\n/).map(x => x.trim().replace(/\s+/g, ' ').slice(0, 80)).filter(Boolean);
@@ -938,7 +980,9 @@
     $('#eEstado').addEventListener('change', () => {
       const p = parseInt($('#ePases').value, 10) || 1;
       $('#eAsistentes').value = $('#eEstado').value === 'asiste' ? p : 0;
+      ajustarSteppers();
     });
+    iniciarSteppers();
     $('#btnImportar').addEventListener('click', () => { abrir('#mImportar'); $('#iTexto').focus(); });
     $('#iTexto').addEventListener('input', vistaImportar);
     $('#fImportar').addEventListener('submit', importar);
