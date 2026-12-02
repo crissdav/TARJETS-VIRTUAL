@@ -799,7 +799,7 @@
       const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
       const W = doc.internal.pageSize.getWidth();
       const H = doc.internal.pageSize.getHeight();
-      const VERDE = [91, 118, 144], OSC = [46, 66, 88], ORO = [184, 151, 90];
+      const VERDE = [91, 118, 144], OSC = [46, 66, 88], ORO = [126, 151, 175];
       const orden = items.slice().sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
       const lista = orden.filter(i => i.estado !== 'no_asiste');
       const noVan = orden.filter(i => i.estado === 'no_asiste');
@@ -829,10 +829,10 @@
         foot: [['', 'Total', tot('pases'), '', asisten, tot('ingresaron'), '']],
         showFoot: 'lastPage',
         rowPageBreak: 'avoid',
-        styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 2.2, textColor: OSC, lineColor: [217, 192, 143], lineWidth: 0.2, valign: 'middle' },
+        styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 2.2, textColor: OSC, lineColor: [185, 202, 218], lineWidth: 0.2, valign: 'middle' },
         headStyles: { fillColor: VERDE, textColor: 255 },
-        footStyles: { fillColor: [232, 220, 200], textColor: OSC, fontStyle: 'bold' },
-        alternateRowStyles: { fillColor: [250, 247, 240] },
+        footStyles: { fillColor: [214, 225, 235], textColor: OSC, fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [243, 247, 250] },
         columnStyles: { 0: { cellWidth: 11, halign: 'center' }, 2: { cellWidth: 16, halign: 'center' }, 3: { cellWidth: 30 },
           4: { cellWidth: 20, halign: 'center' }, 5: { cellWidth: 18, halign: 'center' }, 6: { cellWidth: 18 } },
         didParseCell(c) {
@@ -856,9 +856,9 @@
           head: [['N.º', 'Invitado', 'Pases', 'Mensaje']],
           body: noVan.map((i, n) => [n + 1, textoPdf(i.nombre), i.pases, textoPdf(i.mensaje) || '—']),
           rowPageBreak: 'avoid',
-          styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 2.2, textColor: OSC, lineColor: [217, 192, 143], lineWidth: 0.2, valign: 'middle' },
+          styles: { font: 'helvetica', fontSize: 9.5, cellPadding: 2.2, textColor: OSC, lineColor: [185, 202, 218], lineWidth: 0.2, valign: 'middle' },
           headStyles: { fillColor: [160, 60, 50], textColor: 255 },
-          alternateRowStyles: { fillColor: [250, 247, 240] },
+          alternateRowStyles: { fillColor: [243, 247, 250] },
           columnStyles: { 0: { cellWidth: 11, halign: 'center' }, 1: { cellWidth: 60 }, 2: { cellWidth: 16, halign: 'center' } }
         });
       }

@@ -96,9 +96,18 @@ textarea.input { resize: vertical; font-size: 17px; }
 .stat-pend b { color: var(--pend); }
 .stat-in b { color: var(--salvia-osc); }
 
-.barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-.barra .btn { flex: 1 1 auto; }
-.barra-sep { display: none; flex: 1; }
+/* Barra de acciones: celular primero */
+.barra { display: grid; gap: 10px; margin-bottom: 14px; }
+.barra-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.barra-agregar { grid-column: 1 / -1; min-height: 54px; font-size: 16px; font-weight: 600; }
+.barra-escanear { background: var(--papel); color: var(--salvia-osc); border: 1.5px solid var(--salvia-osc); font-weight: 600; box-shadow: none; }
+.barra-escanear:hover { background: var(--salvia-osc); color: #fff; }
+.barra-pegar { font-weight: 500; }
+.barra-descargas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; padding: 10px; border: 1px dashed var(--linea); border-radius: 14px; background: rgba(255, 255, 255, .45); }
+.barra-titulo { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--suave); }
+.btn-descarga { background: var(--papel); color: var(--bosque); border-color: var(--linea); min-height: 46px; font-weight: 600; box-shadow: none; }
+.btn-descarga:hover { background: var(--bosque); color: #fff; border-color: var(--bosque); }
+.btn-descarga .ico { opacity: .75; }
 .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .buscar { position: relative; grid-column: 1 / -1; }
 .buscar .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--suave); }
@@ -211,10 +220,6 @@ textarea.input { resize: vertical; font-size: 17px; }
   .fila2 { grid-template-columns: 1fr 1fr; gap: 12px; }
   .stats { gap: 10px; }
 }
-@media (min-width: 600px) {
-  .barra .btn { flex: 0 0 auto; }
-  .barra-sep { display: block; }
-}
 @media (min-width: 720px) {
   .pagina { padding: 32px 24px 70px; }
   .filtros { grid-template-columns: 1fr 230px 230px; }
@@ -223,6 +228,12 @@ textarea.input { resize: vertical; font-size: 17px; }
 }
 @media (min-width: 900px) {
   .stats { grid-template-columns: repeat(6, 1fr); }
+  .barra { grid-template-columns: 1fr auto; align-items: center; }
+  .barra-acciones { display: flex; flex-wrap: wrap; }
+  .barra-agregar { min-height: 50px; }
+  .barra-descargas { display: flex; padding: 6px 6px 6px 12px; }
+  .barra-titulo { margin-right: 4px; }
+  .btn-descarga { min-height: 40px; padding: 8px 16px; }
   .inv-acciones, .inv-acciones-no { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
   .inv-acciones .btn-confirmar, .inv-acciones .btn-confirmado, .inv-acciones-no .btn:first-child { grid-column: auto; }
 }
