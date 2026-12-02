@@ -1,4 +1,6 @@
-# 💍 Boda — Tarjeta de invitación + Lista de invitados
+# 💍 Plantilla de boda: Tarjeta de invitación y Lista de invitados
+
+> **Esta carpeta es la PLANTILLA** (`EVENTO: 'demo'`). Las bodas reales viven en [`boda/`](../boda/README.md) (`boda01`, `boda02`…) y cada una es una copia de esta carpeta con su propio `EVENTO`. Las mejoras se hacen aquí primero y luego se llevan a cada boda. Los pasos para crear una boda nueva están en [`boda/README.md`](../boda/README.md).
 
 Dos sitios estáticos que se publican en **Vercel** y comparten una base de datos en **Supabase**:
 
@@ -39,45 +41,49 @@ Dos sitios estáticos que se publican en **Vercel** y comparten una base de dato
 
 ## 2. Supabase
 
-Puedes usar el **mismo proyecto de Supabase de los XV** (las tablas y funciones llevan el prefijo `boda_` y no chocan) o crear uno nuevo.
+Todas las bodas usan el **mismo proyecto** (el de los XV, `dgogtngftdqibxrwmgzs`) y la **misma tabla** `boda_invitados`. Cada invitado lleva su `evento`, y cada tarjeta y cada panel solo ven el suyo.
 
-1. **SQL Editor** → pega todo `lista/supabase/schema.sql` → **Run**.
-2. **Authentication → Users → Add user**: correo y contraseña de los novios, con **Auto Confirm User** marcado.
-3. Dale acceso al panel (en el SQL Editor):
-   ```sql
-   update auth.users
-      set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda"}'
-    where email = 'correo-de-los-novios@ejemplo.com';
-   ```
-4. **Settings → API**: copia **Project URL** y **anon public key** en `tarjeta/datos.js` y en `lista/config.js` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
-5. Si es un proyecto nuevo: en **Authentication → Sign In / Providers → Email**, desactiva **Allow new users to sign up**.
+- La tabla y las funciones **ya existen**. La estructura está en `lista/supabase/schema.sql`, que se puede volver a correr sin borrar datos. Para pasar de una sola boda a varias se usó una vez [`boda/migracion-varias-bodas.sql`](../boda/migracion-varias-bodas.sql).
+- Cada boda necesita su **usuario del panel**, ligado a su evento:
+  ```sql
+  update auth.users
+     set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda","evento":"boda02"}'
+   where email = 'correo-de-la-boda@gmail.com';
+  ```
+- `SUPABASE_URL` y `SUPABASE_ANON_KEY` ya están puestos en `tarjeta/datos.js` y `lista/config.js`. La anon key es pública por diseño; RLS protege la lista.
 
-La anon key es pública por diseño. La tabla tiene RLS: sin sesión de los novios no se puede leer ni modificar. La tarjeta solo puede usar tres funciones:
+La tarjeta solo usa tres funciones públicas:
+- `boda_invitacion(codigo)`: lee **una** invitación personal.
+- `boda_responder(codigo, …)`: guarda la respuesta; nunca más personas que los pases.
+- `boda_registrar(nombre, …, p_evento)`: confirmación sin enlace, dentro de su boda, como máximo 10 personas y sin nombres repetidos.
 
-- `boda_invitacion(codigo)`: lee el nombre y los pases de **un** código.
-- `boda_responder(codigo, …)`: guarda la respuesta. Nunca acepta más personas que los pases.
-- `boda_registrar(nombre, …)`: confirmación sin enlace, con un máximo de 10 personas y sin duplicados.
+El panel tiene:
+- Ingreso por persona (columna `presentes`).
+- Modales de confirmación.
+- Nombres únicos por boda.
+- Cierre de sesión tras 30 min sin uso (`INACTIVIDAD_MIN`).
 
-## 3. Vercel (dos proyectos)
+## 3. Vercel (dos proyectos por boda)
+
+Se despliegan las **copias** de `boda/`, no esta plantilla:
 
 | Proyecto | Root Directory | Framework / Build |
 |---|---|---|
-| Tarjeta | `04-boda/tarjeta` | Other · sin build |
-| Lista | `04-boda/lista` | Other · sin build |
+| Tarjeta | `boda/bodaNN/tarjeta` | Other · sin build |
+| Lista | `boda/bodaNN/lista` | Other · sin build |
 
-1. Sube el repo a GitHub → en Vercel, **Add New → Project**, importa el repo y elige el Root Directory.
-2. Repite con el segundo proyecto.
-3. Copia la URL de la tarjeta (p. ej. `https://boda-novios.vercel.app/`) en `TARJETA_URL` de `lista/config.js` y vuelve a publicar.
-
-`vercel.json` activa `cleanUrls`. El panel envía además `X-Robots-Tag: noindex` para que los buscadores no lo indexen.
+Copia la URL de la tarjeta en `TARJETA_URL` de `boda/bodaNN/lista/config.js`. `vercel.json` activa `cleanUrls`; el panel envía `X-Robots-Tag: noindex`.
 
 ## Probar en local
 
 ```bash
-npx serve 04-boda
-# tarjeta: http://localhost:3000/tarjeta/
-# panel:   http://localhost:3000/lista/
+cd 04-boda            # o boda/boda01, etc.
+python -m http.server 8080
+# tarjeta: http://localhost:8080/tarjeta/
+# panel:   http://localhost:8080/lista/
 ```
+
+La plantilla usa `EVENTO: 'demo'`: para entrar a su panel hace falta un usuario con `"evento":"demo"`.
 
 ## Archivos
 

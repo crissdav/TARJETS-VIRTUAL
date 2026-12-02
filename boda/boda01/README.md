@@ -1,75 +1,123 @@
-# 💍 Boda — Tarjeta de invitación + Lista de invitados
+# 💍 boda01: Tarjeta de invitación y Lista de invitados
 
-Dos sitios estáticos que se publican en **Vercel** y comparten una base de datos en **Supabase**:
+Primera boda de la carpeta [`boda/`](../README.md). Es una copia de la plantilla [`04-boda`](../../04-boda/) con su propio identificador: **`EVENTO: 'boda01'`**.
+
+Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en **Supabase** (el mismo proyecto de los XV):
 
 | Carpeta | Qué es | Quién la usa |
 |---|---|---|
-| `tarjeta/` | Invitación digital (sobre con sello, cuenta regresiva, calendario, lugares, itinerario, dress code, regalos, confirmación y pase QR) | Invitados |
-| `lista/` | Panel privado: lista de invitados, envío de invitaciones por WhatsApp, respuestas en vivo, control de ingreso con escáner QR, CSV y PDF | Los novios |
+| `tarjeta/` | Invitación digital: sobre con sello, cuenta regresiva, calendario, lugares, itinerario, dress code, regalos, confirmación y pase QR | Invitados |
+| `lista/` | Panel privado: invitados, envío de invitaciones por WhatsApp, respuestas en vivo, ingreso por persona con escáner QR, CSV y PDF | Los novios |
+
+## Estado actual
+
+| | |
+|---|---|
+| Evento | `boda01` |
+| Tarjeta | https://boda-01-mu.vercel.app/ (Vercel, proyecto `boda-01`) |
+| Panel | por desplegar en Vercel (Root Directory `boda/boda01/lista`) |
+| Usuario del panel | `lista_boda01@gmail.com` (`app_metadata`: `{"panel":"boda","evento":"boda01"}`) |
+| WhatsApp que recibe las confirmaciones | +51 917 845 115 |
+| Novios, padres y padrinos | pendientes (dicen «Nombre de la novia», etc.) |
+| Fecha | sábado 20 de febrero de 2027 (`FECHA` en `datos.js`) |
+| Hora, lugares, direcciones, itinerario y cuenta para regalos | **por confirmar** |
+| Música | pendiente: falta `tarjeta/musica.mp3` |
+
+### Pendiente para que funcione
+1. Correr **una vez** [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa a `boda01` los invitados que ya existían y liga el usuario del panel a `boda01`. Mientras no se corra, el panel no deja entrar y la tarjeta no puede guardar confirmaciones.
+2. En Vercel, cambiar el **Root Directory** del proyecto de la tarjeta a `boda/boda01/tarjeta` y desplegar el panel con `boda/boda01/lista`.
+3. Completar los datos de la boda en `tarjeta/datos.js` y `lista/config.js`.
 
 ## Cómo funciona
 
-1. Los novios agregan invitados en el panel (uno por uno o pegando la lista desde Excel), con el **número de pases** de cada uno.
-2. Cada invitado tiene un **enlace personal** (`https://tarjeta…/?i=codigo`). El botón **Enviar** lo manda por WhatsApp con un mensaje ya escrito.
-3. Al abrir el enlace, la tarjeta saluda al invitado por su nombre ("Para Familia Rojas") y le muestra cuántos lugares tiene reservados.
-4. El invitado responde **sí / no**, cuántas personas van (hasta sus pases), el **nombre de cada acompañante** (un campo por persona extra, obligatorio) y un mensaje. Queda guardado al instante en el panel.
-   - El panel tiene dos apartados: **Invitados** (los que asisten y los que aún no responden; es la lista para confirmar asistentes y controlar el ingreso) y **No asistirán** (quienes marcaron «No podré asistir», con su mensaje). Desde «No asistirán», **Volver a la lista** lo devuelve a *sin responder* si cambia de opinión. El PDF trae las dos listas por separado.
-5. Si confirma, recibe un **pase QR** que puede descargar. El día de la boda, en la puerta, se escanea desde el panel (**Escanear pase**) y se registra el ingreso. El panel avisa si un pase ya se usó.
-   - En la ficha del panel, el ingreso se marca **por persona**: un botón para el invitado y uno para cada acompañante (independientes), más un botón general («Confirmar a los 2») que confirma o quita a todos. Lo mismo al escanear el pase en la puerta.
-   - Por seguridad, la sesión del panel se cierra tras **30 minutos sin usarlo** (`INACTIVIDAD_MIN` en `lista/config.js`), con aviso un minuto antes.
-6. Si `RSVP_ABIERTO: true`, quien no tenga enlace personal también puede confirmar escribiendo su nombre. En el panel aparece como *"se anotó desde la tarjeta"*.
-7. Si Supabase no está configurado o no hay internet, la tarjeta igual permite confirmar **por WhatsApp**.
+### Invitaciones y confirmación
+1. Los novios agregan invitados en el panel, uno por uno o pegando la lista desde Excel (`nombre; pases; teléfono`), con el **número de pases** de cada uno.
+2. Cada invitado tiene un **enlace personal** (`https://boda-01-mu.vercel.app/?i=codigo`). En los que aún no responden, **Enviar por WhatsApp** manda la invitación con un mensaje ya escrito y **Copiar enlace** lo copia.
+3. Al abrir su enlace, la tarjeta saluda al invitado por su nombre («Para Familia Rojas») y muestra cuántos lugares tiene reservados.
+4. El invitado responde **sí o no**, cuántas personas van (empieza en 1, hasta sus pases), el **nombre de cada acompañante** (un campo por persona extra, obligatorio) y un mensaje opcional. Queda guardado al instante en el panel.
+5. Si confirma, recibe un **pase QR** con su nombre y el número de personas, para descargar o guardar en el celular.
+6. Después, **Avisar por WhatsApp** abre un chat con los novios (+51 917 845 115) con la confirmación ya escrita. Es un aviso extra: la respuesta ya quedó guardada en el panel.
+7. Con `RSVP_ABIERTO: true`, quien no tiene enlace personal también puede confirmar escribiendo su nombre. En el panel aparece como *«se anotó desde la tarjeta»*.
+8. Si no hay conexión con Supabase, la tarjeta permite confirmar solo **por WhatsApp**.
 
-## 1. Poner los datos de la boda
+### Nombres únicos
+- Dentro de boda01 **no puede haber dos invitados con el mismo nombre**. No se distinguen mayúsculas, tildes ni espacios de más: «Juan Pérez» y «juan perez» cuentan como el mismo.
+- En la tarjeta aparece: *«Ya existe un invitado con ese nombre…»*. Quien ya se anotó puede usar **Cambiar mi respuesta**, porque la tarjeta lo reconoce por su código.
+- En el panel, al agregar o renombrar aparece: *«Ya existe ese invitado: «…»»*.
+- Otra boda (boda02…) sí puede tener a una persona con el mismo nombre.
 
-- **`tarjeta/datos.js`**: nombres, fecha, lugares y enlaces de Google Maps, padres, padrinos, itinerario, dress code, regalos, WhatsApp, hashtag y música. Todo lo que dice `← CAMBIAR` son datos de ejemplo.
-- **`lista/config.js`**: nombres, fecha, la URL pública de la tarjeta (`TARJETA_URL`) y el mensaje de WhatsApp para las invitaciones.
-- Música (opcional): copia el `.mp3` en `tarjeta/` y pon su nombre en `MUSICA`.
-- Fotos (opcional): crea `tarjeta/fotos/`, copia las fotos y escribe sus rutas en `FOTO_PORTADA` (va dentro del arco de la portada; mejor vertical) y en `GALERIA` (sección «Nuestra historia» con visor). Vacío = no se muestra.
-- Hospedaje (opcional): lista `HOSPEDAJE` con `nombre`, `texto` y `enlace`. `[]` = se oculta.
+### Panel de la lista
+- **Dos apartados:** **Invitados** (asisten y sin responder; es la lista para confirmar e ingresar) y **No asistirán** (quienes marcaron «No podré asistir», con su mensaje). **Volver a la lista** devuelve a alguien a *sin responder*.
+- **Botones de cada ficha:** **Confirmar**, **Editar** y **Eliminar**. El botón Confirmar cambia según el estado del invitado:
+  - Sin responder: **Confirmar asistencia** (por ejemplo, si confirmó por teléfono).
+  - Asistirá: **Confirmar ingreso**, que se usa el día de la boda.
+  - Ya ingresó: **Ingresó ✓**, que permite deshacer.
+- **Ingreso por persona:** si la invitación es de 2 o más, hay un botón **Confirmar / Quitar** para el invitado y uno para cada acompañante, independientes entre sí, más uno general (**Confirmar a los 2**). Se guarda quién entró (columna `presentes`).
+- **Modales de confirmación:** cada acción (confirmar o quitar ingreso, confirmar asistencia, volver a la lista, eliminar) abre una ventana con las personas afectadas. Solo se guarda al aceptar; Cancelar, Escape o tocar fuera no cambian nada.
+- **Escanear pase:** en la puerta, con la cámara del celular, muestra el invitado, sus acompañantes y los mismos botones por persona. Avisa si el pase ya se usó o si la persona no había confirmado.
+- **Contadores en vivo:** invitaciones, pases, asistirán, no asistirán, sin responder y ya ingresaron. La lista se actualiza cada 15 s.
+- **Exportar:** CSV (incluye quiénes ingresaron) y PDF (asistentes y «No asistirán» por separado).
+- **Seguridad:** la sesión se cierra tras **30 minutos sin usar el panel** (`INACTIVIDAD_MIN` en `lista/config.js`), con aviso 1 minuto antes. También se cierra al volver después de ese tiempo con la pestaña cerrada. Solo entra un usuario con `panel = boda` y `evento = boda01`.
 
-## Diseño y animaciones
+### Datos por confirmar
+Mientras falten datos, la tarjeta no muestra nada inventado:
+- Lugares, direcciones, horas e itinerario dicen **«… por confirmar»**.
+- El botón **Cómo llegar** solo aparece cuando hay enlace de Google Maps (`MAPA`).
+- Con `HORA_POR_CONFIRMAR: true`, el calendario dice «Hora por confirmar» y **Agendar en mi calendario** guarda el día completo.
+- La cuenta regresiva y el calendario usan la fecha de `FECHA`.
 
-- **Ilustraciones** (`flora.js`): rosas en capas, eucalipto, olivo, bayas y el sello de lacre se dibujan por código en SVG. No hay imágenes que descargar y se ven nítidas en cualquier pantalla.
-- **Sobre**: papel con textura, sello de lacre en relieve que se parte en dos, solapa que gira en 3D con forro salvia y filete dorado, y la carta que sale del sobre.
-- **Animaciones** (`animaciones.js`, con GSAP + ScrollTrigger): entrada de la portada (flores, arco dorado que se dibuja, nombres que aparecen como escritos), contenido que aparece al bajar, línea del itinerario que se dibuja con el scroll, flores con parallax, pétalos que caen en canvas y confeti al confirmar.
-- **Cuenta regresiva**: muestra meses · días · horas · min mientras falte más de un mes; en el último mes pasa a días · horas · min · seg.
-- **Mobile-first**: los estilos base son para celular; tablet (≥ 768 px) y escritorio (≥ 1024 px) solo agregan cambios.
-- Si GSAP no carga o el teléfono tiene activado «reducir movimiento», la tarjeta funciona con animaciones simples. En teléfonos modestos se dibujan menos pétalos.
+## Datos de la boda
 
-## 2. Supabase
+**`tarjeta/datos.js`** (todo lo marcado `← CAMBIAR`):
+- `EVENTO: 'boda01'`: no cambiar; tiene que coincidir con `lista/config.js`.
+- `NOVIA`, `NOVIO`, `FECHA`, `HORA_POR_CONFIRMAR`, `CIUDAD`, `FRASE`.
+- `PADRES_NOVIA`, `PADRES_NOVIO`, `PADRINOS` (las filas vacías se ocultan).
+- `CEREMONIA` y `RECEPCION`: `LUGAR`, `DIRECCION`, `HORA`, `MAPA`.
+- `ITINERARIO`, con iconos `anillos, copas, cena, baile, pastel, luna, camara, musica`.
+- `DRESS_CODE`, `DRESS_TEXTO`, `DRESS_COLORES`, `DRESS_NOTA`.
+- `REGALOS` (agrega `copiar: 'número'` para el botón Copiar; `[]` oculta la sección).
+- `WHATSAPP`, `CONFIRMAR_ANTES`, `MAX_PERSONAS_SIN_INVITACION`, `RSVP_ABIERTO`, `HASHTAG`.
+- `MUSICA: 'musica.mp3'`: copia la canción con ese nombre en `tarjeta/`. Si el archivo no existe, el botón de música no aparece.
+- Opcionales: `FOTO_PORTADA` y `GALERIA` (fotos en `tarjeta/fotos/`), `HOSPEDAJE`.
 
-Puedes usar el **mismo proyecto de Supabase de los XV** (las tablas y funciones llevan el prefijo `boda_` y no chocan) o crear uno nuevo.
+**`lista/config.js`**:
+- `EVENTO: 'boda01'`, `NOVIOS`, `FECHA_TEXTO`.
+- `TARJETA_URL`: `https://boda-01-mu.vercel.app/`, que se usa para armar los enlaces personales.
+- `INACTIVIDAD_MIN`: 30.
+- `MENSAJE`: texto de la invitación por WhatsApp (`{nombre}`, `{pases}`, `{enlace}`).
 
-1. **SQL Editor** → pega todo `lista/supabase/schema.sql` → **Run**.
-2. **Authentication → Users → Add user**: correo y contraseña de los novios, con **Auto Confirm User** marcado.
-3. Dale acceso al panel (en el SQL Editor):
-   ```sql
-   update auth.users
-      set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda"}'
-    where email = 'correo-de-los-novios@ejemplo.com';
-   ```
-4. **Settings → API**: copia **Project URL** y **anon public key** en `tarjeta/datos.js` y en `lista/config.js` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
-5. Si es un proyecto nuevo: en **Authentication → Sign In / Providers → Email**, desactiva **Allow new users to sign up**.
+## Diseño y animaciones (tarjeta)
 
-La anon key es pública por diseño. La tabla tiene RLS: sin sesión de los novios no se puede leer ni modificar. La tarjeta solo puede usar tres funciones:
+- **Ilustraciones** (`flora.js`): rosas en capas, eucalipto, olivo, bayas y el sello de lacre, dibujados por código en SVG. Se ven nítidas en cualquier pantalla.
+- **Sobre:** papel con textura, sello de lacre en relieve que se parte en dos, solapa que gira en 3D con forro salvia y filete dorado, y la carta que sale del sobre.
+- **Animaciones** (`animaciones.js`, con GSAP + ScrollTrigger):
+  - Entrada de la portada: flores, arco dorado que se dibuja y nombres que aparecen como escritos.
+  - Contenido que aparece al bajar y línea del itinerario que se dibuja con el scroll.
+  - Parallax en las flores, pétalos que caen y confeti al confirmar.
+- **Cuenta regresiva:** meses · días · horas · min mientras falte más de un mes; en el último mes, días · horas · min · seg.
+- **Mobile-first:** los estilos base son para celular; tablet (≥ 768 px) y escritorio (≥ 1024 px) solo agregan cambios. Letra y gráficos grandes.
+- Si GSAP no carga, o el teléfono tiene activado «reducir movimiento», la tarjeta funciona con animaciones simples.
 
-- `boda_invitacion(codigo)`: lee el nombre y los pases de **un** código.
-- `boda_responder(codigo, …)`: guarda la respuesta. Nunca acepta más personas que los pases.
-- `boda_registrar(nombre, …)`: confirmación sin enlace, con un máximo de 10 personas y sin duplicados.
+## Supabase
 
-## 3. Vercel (dos proyectos)
+Proyecto `dgogtngftdqibxrwmgzs`, compartido con los XV y con las demás bodas. Tabla `public.boda_invitados`, en la que cada fila lleva su `evento`.
+
+- **RLS:** el panel solo lee y escribe filas con `evento` igual al `app_metadata.evento` del usuario. Sin sesión, la tabla no se puede leer.
+- La **tarjeta** solo usa tres funciones públicas:
+  - `boda_invitacion(codigo)`: lee **una** invitación personal.
+  - `boda_responder(codigo, …)`: guarda la respuesta; nunca más personas que los pases.
+  - `boda_registrar(nombre, …, p_evento)`: confirmación sin enlace, dentro de su boda, como máximo 10 personas y sin nombres repetidos (`ya_existe`).
+- Índice único `(evento, nombre normalizado)`.
+- La estructura completa está en [`lista/supabase/schema.sql`](lista/supabase/schema.sql), que se puede volver a correr sin borrar datos.
+
+## Vercel
 
 | Proyecto | Root Directory | Framework / Build |
 |---|---|---|
-| Tarjeta | `04-boda/tarjeta` | Other · sin build |
-| Lista | `04-boda/lista` | Other · sin build |
+| Tarjeta (`boda-01`) | `boda/boda01/tarjeta` | Other · sin build |
+| Lista | `boda/boda01/lista` | Other · sin build |
 
-1. Sube el repo a GitHub → en Vercel, **Add New → Project**, importa el repo y elige el Root Directory.
-2. Repite con el segundo proyecto.
-3. Copia la URL de la tarjeta (p. ej. `https://boda-novios.vercel.app/`) en `TARJETA_URL` de `lista/config.js` y vuelve a publicar.
-
-`vercel.json` activa `cleanUrls`. El panel envía además `X-Robots-Tag: noindex` para que los buscadores no lo indexen.
+Cada `git push` a `main` vuelve a publicar los dos proyectos. `vercel.json` activa `cleanUrls`; el panel envía `X-Robots-Tag: noindex` para que no aparezca en buscadores.
 
 ## Probar en local
 
@@ -81,29 +129,29 @@ python -m http.server 8080
 # panel:   http://localhost:8080/lista/
 ```
 
-(o `npx serve .` → puerto 3000). Usa la base real de Supabase: lo que confirmes o agregues en local queda guardado en boda01.
+O con `npx serve .`, en el puerto 3000. **Usa la base real de Supabase:** lo que confirmes o agregues en local queda guardado en boda01.
 
 ## Archivos
 
 ```
-04-boda/
+boda/boda01/
 ├── tarjeta/
 │   ├── index.html          estructura
-│   ├── styles.css          estilos (marfil, salvia y dorado)
+│   ├── styles.css          estilos (marfil, salvia y dorado; mobile-first)
 │   ├── script.js           relleno desde datos.js, sobre, cuenta, confirmación, pase QR
 │   ├── flora.js            ilustraciones botánicas y sello de lacre (SVG)
 │   ├── animaciones.js      GSAP, pétalos, confeti
-│   ├── datos.js            ← DATOS DE LA BODA
+│   ├── datos.js            ← DATOS DE LA BODA (EVENTO 'boda01')
 │   ├── qrcode-generator.js QR (Kazuhiko Arase, MIT)
-│   ├── favicon.svg
+│   ├── favicon.svg / favicon-32.png / apple-touch-icon.png
 │   └── vercel.json
 └── lista/
-    ├── index.html          redirige a login
-    ├── login.html/.js      acceso (Supabase Auth)
+    ├── index.html          redirige al acceso
+    ├── login.html/.js      acceso (Supabase Auth + cierre por inactividad)
     ├── lista.html/.js      panel
     ├── styles.css
-    ├── config.js           ← CONFIGURACIÓN DEL PANEL
+    ├── config.js           ← CONFIGURACIÓN DEL PANEL (EVENTO 'boda01')
     ├── supabase/schema.sql
-    ├── favicon.svg
+    ├── favicon.svg / favicon-32.png / apple-touch-icon.png
     └── vercel.json
 ```

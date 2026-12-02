@@ -19,6 +19,19 @@ Todas las bodas usan **el mismo proyecto de Supabase** y la **misma tabla** (`bo
 |---|---|---|---|---|
 | boda01 | `boda01` | https://boda-01-mu.vercel.app/ | por desplegar | lista_boda01@gmail.com |
 
+> **Pendiente (una sola vez):** correr [`migracion-varias-bodas.sql`](migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa los invitados existentes a `boda01` y liga `lista_boda01@gmail.com` a `boda01`. Hasta entonces, el panel no deja entrar y las tarjetas no guardan confirmaciones.
+
+## Probar una boda en local
+
+```bash
+cd boda/boda01
+python -m http.server 8080
+# tarjeta: http://localhost:8080/tarjeta/
+# panel:   http://localhost:8080/lista/
+```
+
+Usa la base real de Supabase, así que lo que se confirme en local queda guardado en esa boda.
+
 ## Crear una boda nueva (ejemplo: boda02)
 
 ### 1. Copiar la plantilla
