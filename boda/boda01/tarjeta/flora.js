@@ -228,8 +228,57 @@ window.Flora = (function () {
     } }
   };
 
+  /* ── Acuarela: manchas de pigmento azul con bordes irregulares ──
+     esquina: concentrada arriba a la izquierda (se gira para otras esquinas).
+     centrada: lavado suave alrededor del centro (detrás del arco). */
+  let nAcuarela = 0;
+  const TONOS_ACUARELA = ['#8FA6BC', '#B9CADA', '#5B7690', '#C3D2E0', '#A7B8C7', '#7E97AF'];
+  function acuarela(semilla, centrada) {
+    const rnd = azar(semilla || 5);
+    const id = 'acuarela' + (++nAcuarela);
+    const svg = el('svg', { viewBox: '0 0 400 400', class: 'flora flora-acuarela', 'aria-hidden': 'true', focusable: 'false' });
+    const d = el('defs', {}, svg);
+    // Borde orgánico: ruido que deforma las manchas, como pintura que se corre
+    const f = el('filter', { id: id + 'f', x: '-25%', y: '-25%', width: '150%', height: '150%' }, d);
+    el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.012', numOctaves: '3', seed: String((semilla || 5) % 97), result: 'ruido' }, f);
+    el('feDisplacementMap', { in: 'SourceGraphic', in2: 'ruido', scale: '48', xChannelSelector: 'R', yChannelSelector: 'G', result: 'borde' }, f);
+    el('feGaussianBlur', { in: 'borde', stdDeviation: '1.3' }, f);
+    const g = el('g', { filter: `url(#${id}f)` }, svg);
+    const n = centrada ? 6 : 8;
+    for (let k = 0; k < n; k++) {
+      const tono = TONOS_ACUARELA[Math.floor(rnd() * TONOS_ACUARELA.length)];
+      const gid = id + 'g' + k;
+      const rg = el('radialGradient', { id: gid, cx: '50%', cy: '50%', r: '50%' }, d);
+      el('stop', { offset: '0', 'stop-color': tono, 'stop-opacity': (0.26 + rnd() * 0.22).toFixed(2) }, rg);
+      el('stop', { offset: '0.72', 'stop-color': tono, 'stop-opacity': (0.10 + rnd() * 0.10).toFixed(2) }, rg);
+      el('stop', { offset: '1', 'stop-color': tono, 'stop-opacity': '0' }, rg);
+      const cx = centrada ? 200 + (rnd() - 0.5) * 150 : 30 + rnd() * 170;
+      const cy = centrada ? 200 + (rnd() - 0.5) * 150 : 30 + rnd() * 170;
+      const rx = (centrada ? 95 : 70) + rnd() * 95;
+      const ry = rx * (0.55 + rnd() * 0.4);
+      const giro = `rotate(${r1(rnd() * 180)} ${r1(cx)} ${r1(cy)})`;
+      el('ellipse', { cx: r1(cx), cy: r1(cy), rx: r1(rx), ry: r1(ry), transform: giro, fill: `url(#${gid})` }, g);
+      // Anillo de pigmento acumulado en el borde de la mancha
+      if (rnd() < 0.6) {
+        el('ellipse', { cx: r1(cx), cy: r1(cy), rx: r1(rx * 0.8), ry: r1(ry * 0.8), transform: giro, fill: 'none', stroke: tono, 'stroke-opacity': 0.16, 'stroke-width': 2.5 }, g);
+      }
+    }
+    // Salpicaduras
+    for (let k = 0; k < (centrada ? 6 : 10); k++) {
+      const a = rnd() * Math.PI * 2;
+      const dist = (centrada ? 120 : 150) + rnd() * 90;
+      const ox = centrada ? 200 : 110, oy = centrada ? 200 : 110;
+      el('circle', {
+        cx: r1(ox + Math.cos(a) * dist), cy: r1(oy + Math.sin(a) * dist), r: r1(1.5 + rnd() * 5),
+        fill: TONOS_ACUARELA[Math.floor(rnd() * TONOS_ACUARELA.length)], 'fill-opacity': (0.15 + rnd() * 0.2).toFixed(2)
+      }, svg);
+    }
+    return svg;
+  }
+
   function crear(tipo, semilla) {
     instalarDefs();
+    if (tipo === 'acuarela' || tipo === 'acuarela-centro') return acuarela(semilla, tipo === 'acuarela-centro');
     const c = COMPOSICIONES[tipo] || COMPOSICIONES.ramita;
     const svg = el('svg', { viewBox: c.vb, class: 'flora flora-' + tipo, 'aria-hidden': 'true', focusable: 'false' });
     const g = el('g', {}, svg);
