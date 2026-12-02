@@ -10,8 +10,12 @@ window.BODA = {
      Separa a los invitados de cada boda dentro del mismo Supabase. */
   EVENTO: 'boda01',
 
-  NOVIA: 'Nombre de la novia',                     // ← CAMBIAR
-  NOVIO: 'Nombre del novio',                     // ← CAMBIAR
+  NOVIA: 'Bianca',
+  /* Nombres completos: aparecen en la invitación formal (sección «Con la bendición de»).
+     Vacío '' = no se muestra. */
+  NOVIA_COMPLETO: 'Bianca Carolyn Sarmiento Céspedes',
+  NOVIO_COMPLETO: 'Pedro Eduardo Ríos Panduro',
+  NOVIO: 'Pedro',
   /* Fecha y hora de la ceremonia (hora local, formato AAAA-MM-DDTHH:MM). */
   FECHA: '2027-02-20T16:00',              // ← CAMBIAR
   /* true mientras la hora no esté definida: se muestra «Hora por confirmar»
@@ -23,9 +27,9 @@ window.BODA = {
   FRASE_AUTOR: 'Antoine de Saint-Exupéry',
 
   /* Se omiten las filas que queden vacías. */
-  PADRES_NOVIA: ['Nombre del papá', 'Nombre de la mamá'],     // ← CAMBIAR
-  PADRES_NOVIO: ['Nombre del papá', 'Nombre de la mamá'],     // ← CAMBIAR
-  PADRINOS: ['Nombre del padrino', 'Nombre de la madrina'],   // ← CAMBIAR
+  PADRES_NOVIA: ['Gregorio Sarmiento Falcón', 'Claribel Sarmiento Céspedes'],
+  PADRES_NOVIO: ['Pedro Arturo Ríos Tenazoa', 'Margarita Panduro Angulo'],
+  PADRINOS: ['Anderson Prado Flores', 'Carla Jazmín Vela Silva'],
 
   CEREMONIA: {
     TITULO: 'Ceremonia religiosa',
@@ -62,7 +66,9 @@ window.BODA = {
   REGALOS_TEXTO: 'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, puedes hacerlo así:',
   REGALOS: [
     { titulo: 'Lluvia de sobres', texto: 'Habrá un buzón en la recepción.' },
-    { titulo: 'Transferencia', texto: 'Cuenta por confirmar' } // ← CAMBIAR (agrega copiar: 'número' para el botón Copiar)
+    { titulo: 'BCP Soles', texto: 'Cuenta: 56009332034041', copiar: '56009332034041' },
+    { titulo: 'Interbancaria (CCI)', texto: 'CCI: 00256010933203404111', copiar: '00256010933203404111' },
+    { titulo: 'Yape', texto: 'Número: 916 168 919', copiar: '916168919' }
   ],
 
   /* WhatsApp que recibe las confirmaciones (código de país + número, sin +). */
@@ -75,7 +81,7 @@ window.BODA = {
      false: solo quien abre su enlace personal (?i=codigo). */
   RSVP_ABIERTO: true,
 
-  HASHTAG: '#NuestraBoda',            // ← CAMBIAR
+  HASHTAG: '#BiancaYPedro',
   /* Fotos (opcional). Copia las fotos a la carpeta tarjeta/fotos/ y
      escribe sus nombres. Vacío = no se muestra.
      FOTO_PORTADA va dentro del arco de la portada (vertical queda mejor). */

@@ -11,6 +11,10 @@ window.BODA = {
   EVENTO: 'demo',
 
   NOVIA: 'Nombre de la novia',                     // ← CAMBIAR
+  /* Nombres completos: aparecen en la invitación formal (sección «Con la bendición de»).
+     Vacío '' = no se muestra. */
+  NOVIA_COMPLETO: '',
+  NOVIO_COMPLETO: '',
   NOVIO: 'Nombre del novio',                     // ← CAMBIAR
   /* Fecha y hora de la ceremonia (hora local, formato AAAA-MM-DDTHH:MM). */
   FECHA: '2027-02-20T16:00',              // ← CAMBIAR

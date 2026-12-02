@@ -18,15 +18,17 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Panel | por desplegar en Vercel (Root Directory `boda/boda01/lista`) |
 | Usuario del panel | `lista_boda01@gmail.com` (`app_metadata`: `{"panel":"boda","evento":"boda01"}`) |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
-| Novios, padres y padrinos | pendientes (dicen «Nombre de la novia», etc.) |
+| Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
+| Padres y padrinos | listos |
+| Regalos | BCP Soles, CCI y Yape (con botón Copiar) |
 | Fecha | sábado 20 de febrero de 2027 (`FECHA` en `datos.js`) |
-| Hora, lugares, direcciones, itinerario y cuenta para regalos | **por confirmar** |
+| Hora, ciudad, lugares, direcciones e itinerario | **por confirmar** |
 | Música | pendiente: falta `tarjeta/musica.mp3` |
 
 ### Pendiente para que funcione
 1. Correr **una vez** [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa a `boda01` los invitados que ya existían y liga el usuario del panel a `boda01`. Mientras no se corra, el panel no deja entrar y la tarjeta no puede guardar confirmaciones.
 2. En Vercel, cambiar el **Root Directory** del proyecto de la tarjeta a `boda/boda01/tarjeta` y desplegar el panel con `boda/boda01/lista`.
-3. Completar los datos de la boda en `tarjeta/datos.js` y `lista/config.js`.
+3. Completar en `tarjeta/datos.js` la hora, la ciudad, los lugares (con enlace de Google Maps), el itinerario y la música.
 
 ## Cómo funciona
 

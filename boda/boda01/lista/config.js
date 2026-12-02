@@ -9,7 +9,7 @@ window.BODA_PANEL = {
   SUPABASE_URL: 'https://dgogtngftdqibxrwmgzs.supabase.co',
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnb2d0bmdmdGRxaWJ4cndtZ3pzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2Njg0NDEsImV4cCI6MjEwMTI0NDQ0MX0.uPAoAVgW13JwzaGoKX3k8CNYGZSvjroB29PGaP6frhA',
 
-  NOVIOS: 'Nombre de la novia & Nombre del novio',                     // ← CAMBIAR
+  NOVIOS: 'Bianca & Pedro',
   FECHA_TEXTO: 'Sábado 20 de febrero de 2027',     // ← CAMBIAR
 
   /* Minutos sin usar el panel antes de cerrar la sesión. */
@@ -22,5 +22,5 @@ window.BODA_PANEL = {
      {nombre}, {pases} y {enlace} se reemplazan solos. */
   MENSAJE: '¡Hola, {nombre}! 💍\n\nCon mucha alegría queremos invitarte a nuestra boda. ' +
     'Hemos reservado {pases} para ti.\n\nAbre tu invitación y confírmanos aquí:\n{enlace}\n\n' +
-    'Con cariño, Nombre de la novia & Nombre del novio'               // ← CAMBIAR la firma
+    'Con cariño, Bianca & Pedro'
 };

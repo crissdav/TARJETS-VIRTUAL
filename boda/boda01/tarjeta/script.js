@@ -225,7 +225,15 @@
 
   /* ── Padres y padrinos ── */
   function padres() {
-    let alguno = false;
+    /* Invitación formal con los nombres completos (si están). */
+    if (D.NOVIA_COMPLETO && D.NOVIO_COMPLETO) {
+      const p = $('#invitan');
+      p.textContent = '';
+      p.append(el('b', '', D.NOVIA_COMPLETO), ' y ', el('b', '', D.NOVIO_COMPLETO),
+        ', junto a nuestros padres y padrinos, tenemos el honor de invitarte a celebrar nuestra boda.');
+      p.hidden = false;
+    }
+    let alguno = !!(D.NOVIA_COMPLETO && D.NOVIO_COMPLETO);
     [['#padresNovia', D.PADRES_NOVIA], ['#padresNovio', D.PADRES_NOVIO], ['#padrinos', D.PADRINOS]].forEach(([sel, lista]) => {
       const caja = $(sel);
       const nombres = (lista || []).filter(x => x && x.trim());
