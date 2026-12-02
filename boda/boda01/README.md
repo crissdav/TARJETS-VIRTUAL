@@ -16,7 +16,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Evento | `boda01` |
 | Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
 | Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
-| Usuario del panel | `listaboda@gmail.com`, el correo único de todas las bodas (`app_metadata` `{"panel":"boda","evento":"*"}`). Solo para iniciar sesión: no se verifica ni recibe correos |
+| Usuario del panel | `listaboda.tarjetas@gmail.com`, el correo único de todas las bodas (`app_metadata` `{"panel":"boda","evento":"*"}`). Solo para iniciar sesión: no se verifica ni recibe correos |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
@@ -34,7 +34,7 @@ Están en **`credenciales.local.md`**, dentro de esta carpeta y **solo en la com
 
 | Usuario del panel | Para quién |
 |---|---|
-| `listaboda@gmail.com` | todas las bodas (también se les da a los novios) |
+| `listaboda.tarjetas@gmail.com` | todas las bodas (también se les da a los novios) |
 
 > Con ese correo se entra al panel de cualquier boda. Cambiar su contraseña la cambia para todas a la vez.
 
@@ -53,7 +53,7 @@ Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboar
 
 ✅ **Estado:** migración aplicada (columna `evento`, reglas por boda y `boda_registrar` con `p_evento`).
 
-**Cambio a un solo correo:** crear `listaboda@gmail.com` (Add user, Auto Confirm) y correr [`../acceso-un-correo.sql`](../acceso-un-correo.sql). Así `listaboda@gmail.com` entra a todas las bodas, y `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` dejan de tener acceso.
+**Cambio a un solo correo:** crear `listaboda.tarjetas@gmail.com` (Add user, Auto Confirm) y correr [`../acceso-un-correo.sql`](../acceso-un-correo.sql). Así `listaboda.tarjetas@gmail.com` entra a todas las bodas, y `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` dejan de tener acceso.
 4. **Ya está hecho, no hay que repetirlo:** la tabla `boda_invitados`, las funciones de la tarjeta (`schema.sql`), la extensión `unaccent`, las claves en `datos.js` y `config.js`, y el registro público desactivado.
 
 Para cambiar la contraseña más adelante: Authentication → Users → el usuario → **Reset password** / **Update user**.

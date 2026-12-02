@@ -44,7 +44,7 @@ Dos sitios estáticos que se publican en **Vercel** y comparten una base de dato
 Todas las bodas usan el **mismo proyecto** (el de los XV, `dgogtngftdqibxrwmgzs`) y la **misma tabla** `boda_invitados`. Cada invitado lleva su `evento`, y cada tarjeta y cada panel solo ven el suyo.
 
 - La tabla y las funciones **ya existen**. La estructura está en `lista/supabase/schema.sql`, que se puede volver a correr sin borrar datos. Para pasar de una sola boda a varias se usó una vez [`boda/migracion-varias-bodas.sql`](../boda/migracion-varias-bodas.sql).
-- **Un solo correo para todas las bodas:** `listaboda@gmail.com`, con `evento: "*"` (ver [`boda/acceso-un-correo.sql`](../boda/acceso-un-correo.sql)). Opcionalmente, una boda puede tener su propio usuario ligado a su evento:
+- **Un solo correo para todas las bodas:** `listaboda.tarjetas@gmail.com`, con `evento: "*"` (ver [`boda/acceso-un-correo.sql`](../boda/acceso-un-correo.sql)). Opcionalmente, una boda puede tener su propio usuario ligado a su evento:
   ```sql
   update auth.users
      set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda","evento":"boda02"}'
