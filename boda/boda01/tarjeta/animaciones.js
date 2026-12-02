@@ -21,8 +21,8 @@ window.BodaFX = (function () {
   /* ── Pétalos que caen (canvas) ─────────────────────────── */
   const TONOS = [
     ['#EEF3F8', '#BCCCDC', '#8FA6BC'],
-    ['#FFFCF6', '#EFE3CF', '#D3BF9C'],
-    ['#F6E9E7', '#E3C6C2', '#C9A9A6']
+    ['#FFFFFF', '#E4EBF2', '#B9CADA'],
+    ['#F3F6FA', '#D5E0EA', '#9FB5CA']
   ];
   function petalos() {
     const cv = $('#petalos');
@@ -65,8 +65,8 @@ window.BodaFX = (function () {
       const s = p.s;
       const g = ctx.createLinearGradient(0, -s, 0, s);
       if (p.hoja) {
-        g.addColorStop(0, '#B9C9B2');
-        g.addColorStop(1, '#6F8566');
+        g.addColorStop(0, '#C3D2D8');
+        g.addColorStop(1, '#6E8696');
       } else {
         g.addColorStop(0, p.tono[0]);
         g.addColorStop(0.55, p.tono[1]);
@@ -195,7 +195,7 @@ window.BodaFX = (function () {
   /* ── Confeti al confirmar ───────────────────────────────── */
   function confeti() {
     if (reducido || typeof window.confetti !== 'function') return;
-    const colores = ['#8FA6BC', '#5B7690', '#C3D2E0', '#FFFDF9', '#B8975A', '#D9C08F'];
+    const colores = ['#8FA6BC', '#5B7690', '#C3D2E0', '#FFFFFF', '#2E4258', '#B9CADA'];
     const base = { colors: colores, ticks: 260, gravity: 0.9, scalar: 1.05, disableForReducedMotion: true };
     confetti(Object.assign({}, base, { particleCount: 70, angle: 60, spread: 70, origin: { x: 0, y: 0.75 } }));
     confetti(Object.assign({}, base, { particleCount: 70, angle: 120, spread: 70, origin: { x: 1, y: 0.75 } }));

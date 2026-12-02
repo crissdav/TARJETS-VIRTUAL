@@ -17,7 +17,7 @@ window.BODA = {
   NOVIO_COMPLETO: 'Pedro Eduardo Ríos Panduro',
   NOVIO: 'Pedro',
   /* Fecha y hora de la ceremonia (hora local, formato AAAA-MM-DDTHH:MM). */
-  FECHA: '2027-02-20T16:00',              // ← CAMBIAR
+  FECHA: '2027-01-16T16:00',
   /* true mientras la hora no esté definida: se muestra «Hora por confirmar»
      y el evento se agenda como de todo el día. Ponlo en false al definirla. */
   HORA_POR_CONFIRMAR: true,
@@ -74,7 +74,7 @@ window.BODA = {
   /* WhatsApp que recibe las confirmaciones (código de país + número, sin +). */
   WHATSAPP: '51917845115',
   /* Hasta cuándo se confirma (texto libre). */
-  CONFIRMAR_ANTES: '31 de enero de 2027', // ← CAMBIAR
+  CONFIRMAR_ANTES: '31 de diciembre de 2026',
   /* Sin enlace personal, ¿cuántas personas puede confirmar alguien? */
   MAX_PERSONAS_SIN_INVITACION: 2,
   /* true: cualquiera con la tarjeta puede confirmar.
@@ -85,9 +85,16 @@ window.BODA = {
   /* Fotos (opcional). Copia las fotos a la carpeta tarjeta/fotos/ y
      escribe sus nombres. Vacío = no se muestra.
      FOTO_PORTADA va dentro del arco de la portada (vertical queda mejor). */
-  FOTO_PORTADA: '',                       // ej.: 'fotos/portada.jpg'
+  /* Copia las fotos en tarjeta/fotos/ con estos nombres (en .jpg).
+     Las que no estén no se muestran; si no hay ninguna, la sección se oculta. */
+  FOTO_PORTADA: 'fotos/portada.jpg',
   HISTORIA: 'Cada momento juntos nos trajo hasta aquí.',
-  GALERIA: [],                            // ej.: ['fotos/1.jpg', 'fotos/2.jpg', 'fotos/3.jpg']
+  GALERIA: [
+    'fotos/foto-01.jpg', 'fotos/foto-02.jpg', 'fotos/foto-03.jpg',
+    'fotos/foto-04.jpg', 'fotos/foto-05.jpg', 'fotos/foto-06.jpg',
+    'fotos/foto-07.jpg', 'fotos/foto-08.jpg', 'fotos/foto-09.jpg',
+    'fotos/foto-10.jpg', 'fotos/foto-11.jpg', 'fotos/foto-12.jpg'
+  ],
 
   /* Hospedaje para invitados de fuera (opcional). [] = se oculta. */
   HOSPEDAJE_TEXTO: 'Si vienes de fuera, estos lugares quedan cerca:',

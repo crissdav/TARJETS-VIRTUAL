@@ -1,22 +1,22 @@
 /* ════════ Boda · Jardín elegante ════════ */
 :root {
-  --marfil: #F7F3EC;
-  --papel: #FFFDF9;
+  --marfil: #E9EFF5;
+  --papel: #F8FAFC;
   --salvia: #8FA6BC;
   --salvia-osc: #5B7690;
   --bosque: #2E4258;
-  --oro: #B8975A;
-  --oro-claro: #D9C08F;
-  --rubor: #C9A9A6;
-  --texto: #3A3A35;
-  --suave: #75726A;
-  --linea: rgba(184, 151, 90, .35);
+  --oro: #7E97AF;
+  --oro-claro: #B9CADA;
+  --rubor: #C3D2E0;
+  --texto: #34414F;
+  --suave: #6A7888;
+  --linea: rgba(126, 151, 175, .35);
   --sombra: 0 14px 40px rgba(46, 66, 88, .09), 0 2px 6px rgba(46, 66, 88, .05);
   --f-titulo: 'Cormorant Garamond', Georgia, serif;
   --f-script: 'Great Vibes', cursive;
   --f-sans: 'Montserrat', system-ui, sans-serif;
   /* Grano de papel (ruido SVG) */
-  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .36 0 0 0 0 .46 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +43,7 @@ button { font: inherit; cursor: pointer; }
 .sobre-pantalla {
   position: fixed; inset: 0; z-index: 50;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
-  background: var(--grano), radial-gradient(ellipse at 50% 42%, #FFFDF9 0%, #F1EADD 62%, #E3D8C4 100%);
+  background: var(--grano), radial-gradient(ellipse at 50% 42%, #F8FAFC 0%, #E3EBF3 62%, #CFDCE8 100%);
   transition: opacity 1s ease, visibility 1s;
   padding: 16px; overflow: hidden;
 }
@@ -63,16 +63,16 @@ button { font: inherit; cursor: pointer; }
   aspect-ratio: 1.45;
   perspective: 1400px;
   transition: transform 1.1s cubic-bezier(.6, 0, .3, 1) 1.9s, opacity .9s ease 2s;
-  filter: drop-shadow(0 22px 30px rgba(60, 48, 30, .22));
+  filter: drop-shadow(0 22px 30px rgba(40, 60, 85, .22));
 }
 .sobre-atras, .sobre-frente, .sobre-solapa, .sobre-carta { position: absolute; }
-.sobre-atras { inset: 0; background: var(--grano), linear-gradient(180deg, #DCCDB2, #E7DCC8); border-radius: 6px; }
+.sobre-atras { inset: 0; background: var(--grano), linear-gradient(180deg, #C9D6E3, #DCE5EE); border-radius: 6px; }
 .sobre-frente { inset: 0; width: 100%; height: 100%; z-index: 4; border-radius: 6px; }
 .sobre-carta {
   left: 6%; right: 6%; top: 7%; height: 86%; z-index: 2;
   background: var(--grano), var(--papel);
   border-radius: 4px;
-  box-shadow: 0 0 0 1px rgba(184, 151, 90, .25), 0 6px 18px rgba(0, 0, 0, .08);
+  box-shadow: 0 0 0 1px rgba(126, 151, 175, .25), 0 6px 18px rgba(0, 0, 0, .08);
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   padding: 8px 12px 12px;
   transition: transform 1.1s cubic-bezier(.3, .8, .3, 1) .95s;
@@ -89,9 +89,9 @@ button { font: inherit; cursor: pointer; }
   transition: transform 1s cubic-bezier(.55, .05, .3, 1) .45s, z-index 0s .95s;
 }
 .solapa-cara { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); backface-visibility: hidden; border-radius: 6px 6px 0 0; }
-.solapa-fuera { background: var(--grano), linear-gradient(180deg, #F2EADC 0%, #E3D6BF 100%); }
-.solapa-fuera::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, rgba(120, 95, 60, .12)); }
-.solapa-dentro { transform: rotateX(180deg); background: linear-gradient(90deg, #C9AE78, #E8D5A8 50%, #C9AE78); overflow: hidden; }
+.solapa-fuera { background: var(--grano), linear-gradient(180deg, #EEF3F8 0%, #D5E0EA 100%); }
+.solapa-fuera::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, rgba(60, 85, 110, .12)); }
+.solapa-dentro { transform: rotateX(180deg); background: linear-gradient(90deg, #8FA6BC, #D5E0EA 50%, #8FA6BC); overflow: hidden; }
 /* Forro: salvia claro con filete dorado (el borde dorado es el fondo que asoma) */
 .forro-base {
   position: absolute; inset: 0;
@@ -137,7 +137,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   padding: 34px 24px;
   position: relative;
 }
-.tarjeta::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(184, 151, 90, .2); border-radius: 11px; pointer-events: none; }
+.tarjeta::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(126, 151, 175, .2); border-radius: 11px; pointer-events: none; }
 .tarjeta-flor { position: absolute; width: 160px; top: -48px; right: -22px; transform: rotate(8deg); pointer-events: none; }
 
 /* ════════ PORTADA ════════ */
@@ -145,7 +145,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: 90px 20px 80px;
-  background: radial-gradient(ellipse at 50% 45%, rgba(255, 253, 249, .95) 0%, rgba(247, 243, 236, 0) 70%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(248, 250, 252, .95) 0%, rgba(233, 239, 245, 0) 70%);
   position: relative; overflow: hidden;
 }
 .portada-flor { position: absolute; width: min(460px, 86vw); pointer-events: none; z-index: 1; }
@@ -186,10 +186,10 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .cuenta .flip {
   position: relative;
   width: clamp(78px, 22vw, 128px); padding: 18px 4px 14px;
-  background: linear-gradient(180deg, var(--papel) 0 50%, #F6F0E5 50% 100%);
+  background: linear-gradient(180deg, var(--papel) 0 50%, #EEF3F8 50% 100%);
   border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--sombra);
 }
-.cuenta .flip::after { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 1px; background: rgba(184, 151, 90, .25); }
+.cuenta .flip::after { content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 1px; background: rgba(126, 151, 175, .25); }
 .cuenta b { display: block; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(37px, 9.9vw, 55.5px); font-weight: 500; color: var(--bosque); line-height: 1.1; }
 .cuenta small { font-family: var(--f-sans); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); }
 .cuenta .gira b { animation: girar .6s cubic-bezier(.3, .7, .4, 1); transform-origin: 50% 60%; }
@@ -203,7 +203,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .cal-grid .dia-sem { font-size: 14px; font-weight: 600; color: var(--oro); padding-bottom: 6px; }
 .cal-grid span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; color: var(--texto); }
 .cal-grid .marcado { background: var(--salvia-osc); color: #fff; font-weight: 600; position: relative; box-shadow: 0 0 0 4px rgba(143, 166, 188, .22); }
-.cal-grid .marcado::after { content: '♥'; position: absolute; top: -9px; right: -5px; font-size: 14px; color: #C98C88; animation: latir 1.6s ease-in-out infinite; }
+.cal-grid .marcado::after { content: '♥'; position: absolute; top: -9px; right: -5px; font-size: 14px; color: #7E97AF; animation: latir 1.6s ease-in-out infinite; }
 @keyframes latir { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.35); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
 .cal-texto { margin: 18px 0 16px; font-size: 25.5px; color: var(--bosque); }
 
@@ -243,7 +243,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .itinerario { list-style: none; position: relative; max-width: 540px; margin: 0 auto; text-align: left; }
 .itinerario::before, .it-linea { content: ''; position: absolute; left: 34px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(180deg, var(--oro-claro), var(--salvia)); }
 .it-linea { display: block; transform-origin: top; }
-.fx .itinerario::before { background: rgba(184, 151, 90, .15); }
+.fx .itinerario::before { background: rgba(126, 151, 175, .15); }
 .itinerario li { display: grid; grid-template-columns: 70px 1fr; gap: 18px; align-items: center; padding: 12px 0; position: relative; }
 .it-ico { width: 70px; height: 70px; border-radius: 50%; background: var(--papel); border: 1px solid var(--linea); display: grid; place-items: center; color: var(--salvia-osc); position: relative; box-shadow: 0 4px 12px rgba(46, 66, 88, .08); }
 .it-ico svg { width: 36px; height: 36px; }
@@ -318,7 +318,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .rsvp-acciones { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
 /* ── Pie ── */
-.pie { text-align: center; padding: 50px 20px 100px; background: linear-gradient(180deg, transparent, rgba(227, 216, 196, .6)); overflow: hidden; }
+.pie { text-align: center; padding: 50px 20px 100px; background: linear-gradient(180deg, transparent, rgba(201, 214, 227, .7)); overflow: hidden; }
 .pie-flor { width: min(380px, 92vw); margin: 0 auto 10px; transform-origin: 50% 100%; }
 .pie-gracias { font-style: italic; color: var(--suave); }
 .pie-nombres { font-family: var(--f-script); font-size: clamp(46px, 12.7vw, 62.5px); color: var(--bosque); line-height: 1.3; }

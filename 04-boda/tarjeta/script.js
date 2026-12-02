@@ -81,6 +81,11 @@
   /* ── Fotos ── */
   function fotos() {
     if (D.FOTO_PORTADA) {
+      /* Si la foto no existe, la portada queda sin foto (sin imagen rota). */
+      $('#portadaImg').onerror = () => {
+        $('#portadaFoto').hidden = true;
+        $('#portada').classList.remove('con-foto');
+      };
       $('#portadaImg').src = D.FOTO_PORTADA;
       $('#portadaImg').alt = 'Foto de ' + D.NOVIA + ' y ' + D.NOVIO;
       $('#portadaFoto').hidden = false;
@@ -90,14 +95,24 @@
     if (!lista.length) return;
     $('#secGaleria').hidden = false;
     const cont = $('#galeria');
+    let pendientes = lista.length;
+    let visibles = 0;
+    /* Las fotos que no existen se quitan; si no hay ninguna, se oculta la sección. */
+    const listo = ok => {
+      if (ok) visibles++;
+      if (--pendientes === 0 && !visibles) $('#secGaleria').hidden = true;
+      if (window.BodaFX) BodaFX.refrescar();
+    };
     lista.forEach((src, i) => {
       const b = el('button', 'galeria-item reveal');
       b.type = 'button';
       b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
       const img = el('img');
       img.src = src;
-      img.alt = '';
-      img.loading = 'lazy';
+      img.alt = 'Foto ' + (i + 1) + ' de ' + D.NOVIA + ' y ' + D.NOVIO;
+      img.decoding = 'async';
+      img.onload = () => listo(true);
+      img.onerror = () => { b.remove(); listo(false); };
       b.appendChild(img);
       b.addEventListener('click', () => {
         $('#visorImg').src = src;

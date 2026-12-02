@@ -10,7 +10,7 @@ window.BODA_PANEL = {
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnb2d0bmdmdGRxaWJ4cndtZ3pzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2Njg0NDEsImV4cCI6MjEwMTI0NDQ0MX0.uPAoAVgW13JwzaGoKX3k8CNYGZSvjroB29PGaP6frhA',
 
   NOVIOS: 'Bianca & Pedro',
-  FECHA_TEXTO: 'Sábado 20 de febrero de 2027',     // ← CAMBIAR
+  FECHA_TEXTO: 'Sábado 16 de enero de 2027',
 
   /* Minutos sin usar el panel antes de cerrar la sesión. */
   INACTIVIDAD_MIN: 30,

@@ -35,16 +35,16 @@ window.Flora = (function () {
     lineal('fl-p2', [[0, '#6D87A2'], [.6, '#AABDD0'], [1, '#E3EBF3']]);
     lineal('fl-p3', [[0, '#58718C'], [.7, '#94AAC0'], [1, '#D6E1EC']]);
     // Pétalos marfil (rosa blanca)
-    lineal('fl-b1', [[0, '#D8C7AE'], [.55, '#F3EADB'], [1, '#FFFCF6']]);
-    lineal('fl-b2', [[0, '#C9B596'], [.6, '#EADFCB'], [1, '#FBF6EC']]);
-    lineal('fl-b3', [[0, '#B49E7C'], [.7, '#E0D2BA'], [1, '#F6EEDF']]);
+    lineal('fl-b1', [[0, '#C7D3DE'], [.55, '#ECF1F6'], [1, '#FFFFFF']]);
+    lineal('fl-b2', [[0, '#B9C8D5'], [.6, '#E2E9F0'], [1, '#FAFCFE']]);
+    lineal('fl-b3', [[0, '#A7B8C7'], [.7, '#D7E1EA'], [1, '#F4F7FA']]);
     radial('fl-centro', [[0, '#3E5670'], [.7, '#5F7A96'], [1, '#7F98B2']]);
-    radial('fl-centro-b', [[0, '#9C8461'], [.7, '#C8B28E'], [1, '#E3D5BD']]);
+    radial('fl-centro-b', [[0, '#7D93A8'], [.7, '#AEBFCF'], [1, '#D6E0E9']]);
     // Hojas
-    lineal('fl-hoja', [[0, '#A9BB98'], [.5, '#86997A'], [1, '#5E7154']], 1, 0, 0, 0);
-    lineal('fl-hoja2', [[0, '#97AA8A'], [1, '#4F6346']], 1, 0, 0, 0);
-    radial('fl-euca', [[0, '#C9D6CC'], [.6, '#9FB3A7'], [1, '#738C80']], '38%', '35%', '70%');
-    radial('fl-baya', [[0, '#E9D7B8'], [.5, '#B8975A'], [1, '#7D6233']], '35%', '30%', '70%');
+    lineal('fl-hoja', [[0, '#B3C4C8'], [.5, '#8BA2A8'], [1, '#5F7A84']], 1, 0, 0, 0);
+    lineal('fl-hoja2', [[0, '#A2B6BD'], [1, '#4F6873']], 1, 0, 0, 0);
+    radial('fl-euca', [[0, '#D3DFE6'], [.6, '#A3B8C4'], [1, '#71899A']], '38%', '35%', '70%');
+    radial('fl-baya', [[0, '#E3EAF2'], [.5, '#8FA6BC'], [1, '#4E6880']], '35%', '30%', '70%');
     radial('fl-sombra', [[0, '#3A2E2A', .28], [1, '#3A2E2A', 0]]);
     // Lacre
     radial('fl-lacre', [[0, '#9DB3C8'], [.55, '#5F7B96'], [1, '#3B5068']], '36%', '30%', '75%');
@@ -61,7 +61,7 @@ window.Flora = (function () {
 
   function rosa(g, cx, cy, r, rnd, blanca) {
     const p = blanca ? 'fl-b' : 'fl-p';
-    const borde = blanca ? '#A8916C' : '#58718C';
+    const borde = blanca ? '#8C9FB1' : '#58718C';
     const grp = el('g', { transform: `translate(${r1(cx)} ${r1(cy)}) rotate(${r1(rnd() * 360)})` }, g);
     el('circle', { r: r1(r * 1.25), cx: r1(r * .12), cy: r1(r * .18), fill: 'url(#fl-sombra)' }, grp);
     const capas = [
@@ -84,13 +84,13 @@ window.Flora = (function () {
     el('circle', { r: r1(r * .16), fill: `url(#${blanca ? 'fl-centro-b' : 'fl-centro'})` }, grp);
     el('path', {
       d: `M0 ${r1(-r * .1)} a${r1(r * .1)} ${r1(r * .1)} 0 1 1 ${r1(-r * .08)} ${r1(r * .12)} a${r1(r * .06)} ${r1(r * .06)} 0 1 1 ${r1(r * .06)} ${r1(-r * .07)}`,
-      fill: 'none', stroke: blanca ? '#8A7350' : '#344A62', 'stroke-opacity': .55, 'stroke-width': .8
+      fill: 'none', stroke: blanca ? '#6E8398' : '#344A62', 'stroke-opacity': .55, 'stroke-width': .8
     }, grp);
   }
 
   function capullo(g, x, y, ang, r, blanca) {
     const grp = el('g', { transform: `translate(${r1(x)} ${r1(y)}) rotate(${r1(ang)})` }, g);
-    el('path', { d: `M0 0 Q${r1(r * .2)} ${r1(r * 1.2)} 0 ${r1(r * 2.4)}`, fill: 'none', stroke: '#6E7F63', 'stroke-width': 1.6 }, grp);
+    el('path', { d: `M0 0 Q${r1(r * .2)} ${r1(r * 1.2)} 0 ${r1(r * 2.4)}`, fill: 'none', stroke: '#6A8290', 'stroke-width': 1.6 }, grp);
     el('path', { d: petalo(r * 1.5, r * 1.3), transform: `translate(0 ${r1(-r * .1)})`, fill: blanca ? 'url(#fl-b2)' : 'url(#fl-p2)', stroke: '#58718C', 'stroke-opacity': .3, 'stroke-width': .6 }, grp);
     el('path', { d: petalo(r * 1.2, r * .9), transform: `translate(${r1(-r * .25)} 0) rotate(-14)`, fill: blanca ? 'url(#fl-b3)' : 'url(#fl-p3)', 'fill-opacity': .9 }, grp);
     el('path', { d: petalo(r * .9, r * .55), transform: `translate(${r1(-r * .3)} ${r1(r * .15)}) rotate(-38)`, fill: 'url(#fl-hoja2)' }, grp);
@@ -103,7 +103,7 @@ window.Flora = (function () {
       d: `M0 0 C${r1(w)} ${r1(-len * .22)} ${r1(w * .78)} ${r1(-len * .74)} 0 ${r1(-len)} C${r1(-w * .78)} ${r1(-len * .74)} ${r1(-w)} ${r1(-len * .22)} 0 0Z`,
       fill: `url(#${grad || 'fl-hoja'})`
     }, grp);
-    el('path', { d: `M0 0 Q${r1(w * .08)} ${r1(-len * .5)} 0 ${r1(-len * .96)}`, fill: 'none', stroke: '#E9EFE2', 'stroke-opacity': .45, 'stroke-width': .7 }, grp);
+    el('path', { d: `M0 0 Q${r1(w * .08)} ${r1(-len * .5)} 0 ${r1(-len * .96)}`, fill: 'none', stroke: '#EEF3F7', 'stroke-opacity': .45, 'stroke-width': .7 }, grp);
   }
 
   /* Punto y tangente de una curva cuadrática. */
@@ -117,7 +117,7 @@ window.Flora = (function () {
   }
 
   function tallo(g, a, c, b, grosor) {
-    el('path', { d: `M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`, fill: 'none', stroke: '#6E7F63', 'stroke-width': grosor || 1.8, 'stroke-linecap': 'round' }, g);
+    el('path', { d: `M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`, fill: 'none', stroke: '#6A8290', 'stroke-width': grosor || 1.8, 'stroke-linecap': 'round' }, g);
   }
 
   function eucalipto(g, a, c, b, n, tam, rnd) {
@@ -131,7 +131,7 @@ window.Flora = (function () {
         const rad = ang * Math.PI / 180;
         const cx = p.x + Math.cos(rad) * s * .9;
         const cy = p.y + Math.sin(rad) * s * .9;
-        el('ellipse', { cx: r1(cx), cy: r1(cy), rx: r1(s), ry: r1(s * .86), transform: `rotate(${r1(ang)} ${r1(cx)} ${r1(cy)})`, fill: 'url(#fl-euca)', stroke: '#6F887B', 'stroke-opacity': .35, 'stroke-width': .5 }, g);
+        el('ellipse', { cx: r1(cx), cy: r1(cy), rx: r1(s), ry: r1(s * .86), transform: `rotate(${r1(ang)} ${r1(cx)} ${r1(cy)})`, fill: 'url(#fl-euca)', stroke: '#6E8696', 'stroke-opacity': .35, 'stroke-width': .5 }, g);
       });
     }
   }
@@ -153,7 +153,7 @@ window.Flora = (function () {
       const a = rnd() * Math.PI * 2;
       const d = rnd() * (tam || 9);
       const bx = x + Math.cos(a) * d, by = y + Math.sin(a) * d;
-      el('line', { x1: r1(x), y1: r1(y), x2: r1(bx), y2: r1(by), stroke: '#8C7A55', 'stroke-width': .6 }, g);
+      el('line', { x1: r1(x), y1: r1(y), x2: r1(bx), y2: r1(by), stroke: '#7E97AF', 'stroke-width': .6 }, g);
       el('circle', { cx: r1(bx), cy: r1(by), r: r1(2 + rnd() * 1.6), fill: 'url(#fl-baya)' }, g);
     }
   }
@@ -161,7 +161,7 @@ window.Flora = (function () {
   function velo(g, x, y, n, rnd, radio) {
     for (let i = 0; i < n; i++) {
       const a = rnd() * Math.PI * 2, d = rnd() * radio;
-      el('circle', { cx: r1(x + Math.cos(a) * d), cy: r1(y + Math.sin(a) * d), r: r1(1.2 + rnd() * 1.4), fill: '#FFFDF8', stroke: '#CBBFA6', 'stroke-width': .4 }, g);
+      el('circle', { cx: r1(x + Math.cos(a) * d), cy: r1(y + Math.sin(a) * d), r: r1(1.2 + rnd() * 1.4), fill: '#FFFDF8', stroke: '#B9CADA', 'stroke-width': .4 }, g);
     }
   }
 

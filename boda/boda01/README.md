@@ -21,7 +21,9 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
 | Regalos | BCP Soles, CCI y Yape (con botón Copiar) |
-| Fecha | sábado 20 de febrero de 2027 (`FECHA` en `datos.js`) |
+| Fecha | **sábado 16 de enero de 2027** (`FECHA` en `datos.js`) · confirmar antes del 31 de diciembre de 2026 |
+| Paleta | **Dusty Blue**: fondos azul empolvado, flores azules y blancas, eucalipto azulado, sello azul «BP» |
+| Fotos | carpeta `tarjeta/fotos/`: `portada.jpg` y `foto-01.jpg` … `foto-12.jpg` (pendientes) |
 | Hora, ciudad, lugares, direcciones e itinerario | **por confirmar** |
 | Música | pendiente: falta `tarjeta/musica.mp3` |
 
@@ -80,7 +82,8 @@ Mientras falten datos, la tarjeta no muestra nada inventado:
 - `REGALOS` (agrega `copiar: 'número'` para el botón Copiar; `[]` oculta la sección).
 - `WHATSAPP`, `CONFIRMAR_ANTES`, `MAX_PERSONAS_SIN_INVITACION`, `RSVP_ABIERTO`, `HASHTAG`.
 - `MUSICA: 'musica.mp3'`: copia la canción con ese nombre en `tarjeta/`. Si el archivo no existe, el botón de música no aparece.
-- Opcionales: `FOTO_PORTADA` y `GALERIA` (fotos en `tarjeta/fotos/`), `HOSPEDAJE`.
+- **Fotos:** copia en `tarjeta/fotos/` `portada.jpg` (va en el arco de la portada; mejor vertical) y `foto-01.jpg` … `foto-12.jpg` (sección «Nuestra historia», con visor). Las que no estén no se muestran y, si no hay ninguna, la sección se oculta sola. Detalles en `tarjeta/fotos/LEEME.txt`.
+- Opcional: `HOSPEDAJE`.
 
 **`lista/config.js`**:
 - `EVENTO: 'boda01'`, `NOVIOS`, `FECHA_TEXTO`.
