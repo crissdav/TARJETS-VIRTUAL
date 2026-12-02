@@ -953,15 +953,26 @@
     };
     ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev =>
       window.addEventListener(ev, alUsar, { passive: true }));
+    /* Contador visible: cuánto falta para que se cierre la sesión sin uso. */
+    const pintarSesion = quieto => {
+      const resta = Math.max(0, LIMITE_MS - quieto);
+      const seg = Math.ceil(resta / 1000);
+      const txt = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0');
+      $('#sesionTexto').textContent = 'Sesión: ' + txt;
+      $('#sesion').classList.toggle('por-cerrar', resta <= AVISO_MS);
+      $('#sesion').title = 'Sin usar el panel, la sesión se cierra en ' + txt + ' (cada toque o tecla la reinicia a ' + Math.round(LIMITE_MS / 60000) + ' min)';
+    };
     const revisar = () => {
       const quieto = Date.now() - ultimaActividad();
+      pintarSesion(quieto);
       if (quieto > LIMITE_MS) { cerrarPorInactividad(); return; }
       if (quieto > LIMITE_MS - AVISO_MS && !avisado) {
         avisado = true;
         toast('Tu sesión se cerrará en 1 minuto por inactividad. Toca la pantalla para seguir.');
       }
     };
-    setInterval(revisar, 15000);
+    revisar();
+    setInterval(revisar, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) revisar(); });
   }
 

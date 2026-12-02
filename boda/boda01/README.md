@@ -25,7 +25,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Paleta | **Dusty Blue**: fondos azul empolvado, flores azules y blancas, eucalipto azulado, sello azul «BP» |
 | Fotos | carpeta `tarjeta/fotos/`: `portada.jpg` y `foto-01.jpg` … `foto-12.jpg` (pendientes) |
 | Hora, ciudad, lugares, direcciones e itinerario | **por confirmar** |
-| Música | «Dernière Danse» (Indila), `tarjeta/musica.mp3`, 5,1 MB: suena al abrir el sobre |
+| Música | `tarjeta/musica_boda_01.mp3` (1,1 MB, 47 s en bucle): suena al abrir el sobre |
 
 ### 🔐 Credenciales
 Están en **`credenciales.local.md`**, dentro de esta carpeta y **solo en la computadora del administrador**. Ese archivo está en `.gitignore` (`*.local.md`), así que nunca se sube.
@@ -87,7 +87,7 @@ Para cambiar la contraseña más adelante: Authentication → Users → el usuar
 - **Escanear pase:** en la puerta, con la cámara del celular, muestra el invitado, sus acompañantes y los mismos botones por persona. Avisa si el pase ya se usó o si la persona no había confirmado.
 - **Contadores en vivo:** invitaciones, pases, asistirán, no asistirán, sin responder y ya ingresaron. La lista se actualiza cada 15 s.
 - **Exportar:** CSV (incluye quiénes ingresaron) y PDF (asistentes y «No asistirán» por separado).
-- **Seguridad:** la sesión se cierra tras **30 minutos sin usar el panel** (`INACTIVIDAD_MIN` en `lista/config.js`), con aviso 1 minuto antes. También se cierra al volver después de ese tiempo con la pestaña cerrada. Solo entra un usuario con `panel = boda` y `evento = boda01`.
+- **Seguridad:** junto a «En vivo» se ve el contador **«🔒 Sesión: mm:ss»**; la sesión se cierra tras **30 minutos sin usar el panel** (`INACTIVIDAD_MIN` en `lista/config.js`), con aviso 1 minuto antes. También se cierra al volver después de ese tiempo con la pestaña cerrada. Solo entra un usuario con `panel = boda` y `evento = boda01`.
 
 ### Datos por confirmar
 Mientras falten datos, la tarjeta no muestra nada inventado:
@@ -107,7 +107,7 @@ Mientras falten datos, la tarjeta no muestra nada inventado:
 - `DRESS_CODE`, `DRESS_TEXTO`, `DRESS_COLORES`, `DRESS_NOTA`.
 - `REGALOS` (agrega `copiar: 'número'` para el botón Copiar; `[]` oculta la sección).
 - `WHATSAPP`, `CONFIRMAR_ANTES`, `MAX_PERSONAS_SIN_INVITACION`, `RSVP_ABIERTO`, `HASHTAG`.
-- `MUSICA: 'musica.mp3'`: copia la canción con ese nombre en `tarjeta/`. Si el archivo no existe, el botón de música no aparece.
+- `MUSICA: 'musica_boda_01.mp3'`: la canción está en `tarjeta/`. Si el archivo no existe, el botón de música no aparece.
 - **Fotos:** copia en `tarjeta/fotos/` `portada.jpg` (va en el arco de la portada; mejor vertical) y `foto-01.jpg` … `foto-12.jpg` (sección «Nuestra historia», con visor). Las que no estén no se muestran y, si no hay ninguna, la sección se oculta sola. Detalles en `tarjeta/fotos/LEEME.txt`.
 - Opcional: `HOSPEDAJE`.
 

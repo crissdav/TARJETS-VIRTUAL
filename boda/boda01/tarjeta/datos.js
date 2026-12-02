@@ -104,7 +104,7 @@ window.BODA = {
      con el nombre musica.mp3, o escribe aquí el nombre de tu archivo.
      Suena al abrir el sobre; el botón de abajo a la derecha la pausa.
      Si el archivo no existe, el botón no aparece. Vacío '' = sin música. */
-  MUSICA: 'musica.mp3',
+  MUSICA: 'musica_boda_01.mp3',
 
   /* Supabase (Settings → API). Igual que en lista/config.js.
      Sin configurar, la tarjeta confirma solo por WhatsApp. */

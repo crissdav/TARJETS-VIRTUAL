@@ -96,6 +96,9 @@ textarea.input { resize: vertical; font-size: 17px; }
 .cab-acciones { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .vivo { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--ok); background: var(--ok-fondo); padding: 5px 12px; border-radius: 999px; }
 .vivo::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: titila 2s infinite; }
+.sesion { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: var(--suave); background: var(--papel); border: 1px solid var(--linea); padding: 5px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.sesion svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sesion.por-cerrar { color: var(--no); background: var(--no-fondo); border-color: rgba(166, 69, 58, .35); animation: titila 1s infinite; }
 .vivo.off { color: var(--pend); background: var(--pend-fondo); }
 @keyframes titila { 50% { opacity: .3; } }
 
