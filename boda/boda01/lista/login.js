@@ -22,7 +22,8 @@
   /* Solo entra quien tenga app_metadata.panel = 'boda'. */
   function esPanel(session) {
     const meta = session && session.user && session.user.app_metadata;
-    return !!meta && meta.panel === 'boda' && meta.evento === (CFG.EVENTO || 'demo');
+    /* evento '*' = acceso de administración a todas las bodas */
+    return !!meta && meta.panel === 'boda' && (meta.evento === (CFG.EVENTO || 'demo') || meta.evento === '*');
   }
 
   /* Misma regla que el panel: minutos sin usarlo. */

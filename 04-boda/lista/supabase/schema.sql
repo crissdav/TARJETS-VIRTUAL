@@ -67,14 +67,14 @@ drop policy if exists "boda panel agrega" on public.boda_invitados;
 drop policy if exists "boda panel edita"  on public.boda_invitados;
 drop policy if exists "boda panel borra"  on public.boda_invitados;
 create policy "boda panel lee" on public.boda_invitados for select to authenticated
-  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and (evento = (auth.jwt() -> 'app_metadata' ->> 'evento') or (auth.jwt() -> 'app_metadata' ->> 'evento') = '*'));
 create policy "boda panel agrega" on public.boda_invitados for insert to authenticated
-  with check ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+  with check ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and (evento = (auth.jwt() -> 'app_metadata' ->> 'evento') or (auth.jwt() -> 'app_metadata' ->> 'evento') = '*'));
 create policy "boda panel edita" on public.boda_invitados for update to authenticated
-  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'))
-  with check (evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and (evento = (auth.jwt() -> 'app_metadata' ->> 'evento') or (auth.jwt() -> 'app_metadata' ->> 'evento') = '*'))
+  with check ((evento = (auth.jwt() -> 'app_metadata' ->> 'evento') or (auth.jwt() -> 'app_metadata' ->> 'evento') = '*'));
 create policy "boda panel borra" on public.boda_invitados for delete to authenticated
-  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and (evento = (auth.jwt() -> 'app_metadata' ->> 'evento') or (auth.jwt() -> 'app_metadata' ->> 'evento') = '*'));
 
 -- ── Funciones públicas que usa la tarjeta (rol anon) ──────────────
 -- La tabla no tiene policies para anon: solo se llega a ella por aquí.

@@ -1019,7 +1019,8 @@
 
     const { data } = await db.auth.getSession();
     const meta = data && data.session && data.session.user.app_metadata;
-    if (!meta || meta.panel !== 'boda' || meta.evento !== EVENTO) { location.href = 'login.html'; return; }
+    /* evento '*' = acceso de administración a todas las bodas */
+    if (!meta || meta.panel !== 'boda' || (meta.evento !== EVENTO && meta.evento !== '*')) { location.href = 'login.html'; return; }
 
     /* Volvió después de mucho tiempo (pestaña cerrada o equipo dormido). */
     if (inactivoDemasiado()) { await cerrarPorInactividad(); return; }

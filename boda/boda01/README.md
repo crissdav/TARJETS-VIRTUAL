@@ -16,7 +16,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Evento | `boda01` |
 | Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
 | Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
-| Usuario del panel | `biancaypedro01@gmail.com` (`app_metadata` `{"panel":"boda","evento":"boda01"}`). Solo para iniciar sesión: no se verifica ni recibe correos |
+| Usuario del panel | `listaboda@gmail.com`, el correo único de todas las bodas (`app_metadata` `{"panel":"boda","evento":"*"}`). Solo para iniciar sesión: no se verifica ni recibe correos |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
@@ -34,7 +34,9 @@ Están en **`credenciales.local.md`**, dentro de esta carpeta y **solo en la com
 
 | Usuario del panel | Para quién |
 |---|---|
-| `biancaypedro01@gmail.com` | los novios (único acceso) |
+| `listaboda@gmail.com` | todas las bodas (también se les da a los novios) |
+
+> Con ese correo se entra al panel de cualquier boda. Cambiar su contraseña la cambia para todas a la vez.
 
 ### Configuración en Supabase (una sola vez, en este orden)
 Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboard.
@@ -49,7 +51,9 @@ Proyecto `dgogtngftdqibxrwmgzs` (el de los XV), en https://supabase.com/dashboar
    - Deja los nombres únicos por boda, las reglas de seguridad (RLS) por boda y la función `boda_registrar` con `p_evento`.
 3. **Comprobar:** el resultado del paso 2 debe listar solo `biancaypedro01@gmail.com` con `evento = boda01`.
 
-✅ **Estado:** usuario creado y migración aplicada (columna `evento`, reglas por boda y `boda_registrar` con `p_evento`). Falta solo quitar el acceso a `lista_boda01@gmail.com` (ver el SQL en [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql), paso 3).
+✅ **Estado:** migración aplicada (columna `evento`, reglas por boda y `boda_registrar` con `p_evento`).
+
+**Cambio a un solo correo:** crear `listaboda@gmail.com` (Add user, Auto Confirm) y correr [`../acceso-un-correo.sql`](../acceso-un-correo.sql). Así `listaboda@gmail.com` entra a todas las bodas, y `biancaypedro01@gmail.com` y `lista_boda01@gmail.com` dejan de tener acceso.
 4. **Ya está hecho, no hay que repetirlo:** la tabla `boda_invitados`, las funciones de la tarjeta (`schema.sql`), la extensión `unaccent`, las claves en `datos.js` y `config.js`, y el registro público desactivado.
 
 Para cambiar la contraseña más adelante: Authentication → Users → el usuario → **Reset password** / **Update user**.

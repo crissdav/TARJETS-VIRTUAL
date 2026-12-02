@@ -17,9 +17,14 @@ Todas las bodas usan **el mismo proyecto de Supabase** y la **misma tabla** (`bo
 
 | Boda | EVENTO | Tarjeta | Panel | Usuario del panel |
 |---|---|---|---|---|
-| boda01 (Bianca & Pedro, 16-01-2027) | `boda01` | https://boda-bianca-pedro.vercel.app/ | `boda-bianca-pedro-lista` | biancaypedro01@gmail.com |
+| boda01 (Bianca & Pedro, 16-01-2027) | `boda01` | https://boda-bianca-pedro.vercel.app/ | `boda-bianca-pedro-lista` | listaboda@gmail.com |
 
 > ✅ **Ya aplicada:** se corrió [`migracion-varias-bodas.sql`](migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa los invitados existentes a `boda01` y liga `biancaypedro01@gmail.com` a `boda01` (crear antes ese usuario en Authentication → Users). Para las bodas nuevas no hace falta volver a correrla.
+
+## Acceso con un solo correo (una vez)
+Para activar `listaboda@gmail.com` en todas las bodas:
+1. Supabase → **Authentication → Users → Add user**: `listaboda@gmail.com`, su contraseña, **Auto Confirm User**.
+2. **SQL Editor**: correr [`acceso-un-correo.sql`](acceso-un-correo.sql). Habilita `evento: "*"` en las reglas, da acceso a `listaboda@gmail.com` y quita el acceso a los correos anteriores.
 
 ## Probar una boda en local
 
@@ -50,16 +55,19 @@ Solo minúsculas, números, `-` o `_`.
 - `tarjeta/datos.js`: novios, fecha, lugares, itinerario, WhatsApp, música, etc.
 - `lista/config.js`: `NOVIOS`, `FECHA_TEXTO` y, después del paso 5, `TARJETA_URL`.
 
-### 4. Usuario del panel (Supabase)
-1. **Authentication → Users → Add user**: correo y contraseña, con **Auto Confirm User**.
-2. En **SQL Editor**:
-   ```sql
-   update auth.users
-      set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda","evento":"boda02"}'
-    where email = 'correo-de-la-boda02@gmail.com';
-   ```
+### 4. Usuario del panel: no hace falta crear nada
+Todas las bodas usan **un único correo**, **`listaboda@gmail.com`** (`app_metadata` `{"panel":"boda","evento":"*"}`). Entra al panel de cualquier boda, y cada panel solo muestra los invitados de su propio `EVENTO`. La contraseña está en `credenciales.local.md`, que nunca se sube.
 
-Ese usuario solo podrá ver los invitados de `boda02`. No hace falta volver a correr `schema.sql`: la tabla ya sirve para todas las bodas.
+> ⚠️ Quien tenga ese correo y su contraseña puede entrar al panel de **cualquier** boda si conoce su dirección. Cambiar la contraseña la cambia para todas las bodas a la vez (Authentication → Users → listaboda@gmail.com).
+
+Opcional: para que una pareja vea **solo su boda**, crea un usuario aparte y ligalo a su evento:
+```sql
+update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda","evento":"boda02"}'
+ where email = 'correo-de-la-boda02@gmail.com';
+```
+
+No hace falta volver a correr `schema.sql`: la tabla ya sirve para todas las bodas.
 
 ### 5. Vercel (dos proyectos por boda)
 | Proyecto | Root Directory | Framework |
