@@ -521,6 +521,8 @@
     $('#rsvpCargando').hidden = true;
     $('#rsvpForm').hidden = true;
     $('#rsvpListo').hidden = false;
+    /* «Confirmar a otra persona» solo sin enlace personal (cada familia tiene el suyo). */
+    $('#btnOtra').hidden = !!invitacion || D.RSVP_ABIERTO === false;
 
     $('#listoTitulo').textContent = r.asiste ? '¡Gracias por confirmar!' : 'Te vamos a extrañar';
     $('#listoTexto').textContent = !r.guardado
@@ -666,6 +668,19 @@
         ? { asiste: invitacion.estado !== 'no_asiste', personas: invitacion.asistentes, mensaje: invitacion.mensaje, acompanantes: invitacion.acompanantes }
         : leerGuardado();
       mostrarFormulario(previo);
+    });
+    $('#btnOtra').addEventListener('click', () => {
+      const previo = leerGuardado();
+      if (previo && previo.asiste && previo.codigo &&
+          !confirm('Antes de seguir, guarda el pase de ' + previo.nombre + ' (botón «Guardar pase»): al confirmar a otra persona dejará de verse aquí.\n\n¿Continuar con otra persona?')) return;
+      /* Se olvida la respuesta anterior en este celular: la nueva persona es un registro aparte. */
+      try { localStorage.removeItem(GUARDADO); } catch (e) { /* sin almacenamiento */ }
+      $('#rsvpForm').reset();
+      $('#rNombre').value = '';
+      avisoNombre('');
+      mostrarFormulario();
+      $('#rsvp').scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => $('#rNombre').focus(), 400);
     });
 
     if (!codigoUrl || !supabaseOk) { modoAbierto(); return; }
