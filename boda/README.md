@@ -17,7 +17,7 @@ Todas las bodas usan **el mismo proyecto de Supabase** y la **misma tabla** (`bo
 
 | Boda | EVENTO | Tarjeta | Panel | Usuario del panel |
 |---|---|---|---|---|
-| boda01 (Bianca & Pedro, 16-01-2027) | `boda01` | https://boda-bianca-y-pedro.vercel.app/ | `boda-bianca-y-pedro-lista` | lista_boda01@gmail.com |
+| boda01 (Bianca & Pedro, 16-01-2027) | `boda01` | https://boda-bianca-pedro.vercel.app/ | `boda-bianca-pedro-lista` | lista_boda01@gmail.com |
 
 > **Pendiente (una sola vez):** correr [`migracion-varias-bodas.sql`](migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa los invitados existentes a `boda01` y liga `lista_boda01@gmail.com` a `boda01`. Hasta entonces, el panel no deja entrar y las tarjetas no guardan confirmaciones.
 

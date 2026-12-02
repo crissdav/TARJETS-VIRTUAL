@@ -16,7 +16,7 @@ window.BODA_PANEL = {
   INACTIVIDAD_MIN: 30,
 
   /* Dirección pública de la tarjeta en Vercel (termina en /). */
-  TARJETA_URL: 'https://boda-bianca-y-pedro.vercel.app/',
+  TARJETA_URL: 'https://boda-bianca-pedro.vercel.app/',
 
   /* Mensaje que se envía por WhatsApp con la invitación.
      {nombre}, {pases} y {enlace} se reemplazan solos. */

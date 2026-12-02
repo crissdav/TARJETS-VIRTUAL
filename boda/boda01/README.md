@@ -14,8 +14,8 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | | |
 |---|---|
 | Evento | `boda01` |
-| Tarjeta | https://boda-bianca-y-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-y-pedro`) |
-| Panel | Vercel, proyecto `boda-bianca-y-pedro-lista` (Root Directory `boda/boda01/lista`) |
+| Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
+| Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
 | Usuario del panel | `lista_boda01@gmail.com` (`app_metadata`: `{"panel":"boda","evento":"boda01"}`) |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
@@ -29,14 +29,14 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 
 ### Pendiente para que funcione
 1. Correr **una vez** [`../migracion-varias-bodas.sql`](../migracion-varias-bodas.sql) en Supabase (SQL Editor → Run). Agrega la columna `evento`, pasa a `boda01` los invitados que ya existían y liga el usuario del panel a `boda01`. Mientras no se corra, el panel no deja entrar y la tarjeta no puede guardar confirmaciones.
-2. En Vercel, crear los proyectos `boda-bianca-y-pedro` (Root Directory `boda/boda01/tarjeta`) y `boda-bianca-y-pedro-lista` (`boda/boda01/lista`).
+2. En Vercel, crear los proyectos `boda-bianca-pedro` (Root Directory `boda/boda01/tarjeta`) y `boda-bianca-pedro-lista` (`boda/boda01/lista`).
 3. Completar en `tarjeta/datos.js` la hora, la ciudad, los lugares (con enlace de Google Maps), el itinerario y la música.
 
 ## Cómo funciona
 
 ### Invitaciones y confirmación
 1. Los novios agregan invitados en el panel, uno por uno o pegando la lista desde Excel (`nombre; pases; teléfono`), con el **número de pases** de cada uno.
-2. Cada invitado tiene un **enlace personal** (`https://boda-bianca-y-pedro.vercel.app/?i=codigo`). En los que aún no responden, **Enviar por WhatsApp** manda la invitación con un mensaje ya escrito y **Copiar enlace** lo copia.
+2. Cada invitado tiene un **enlace personal** (`https://boda-bianca-pedro.vercel.app/?i=codigo`). En los que aún no responden, **Enviar por WhatsApp** manda la invitación con un mensaje ya escrito y **Copiar enlace** lo copia.
 3. Al abrir su enlace, la tarjeta saluda al invitado por su nombre («Para Familia Rojas») y muestra cuántos lugares tiene reservados.
 4. El invitado responde **sí o no**, cuántas personas van (empieza en 1, hasta sus pases), el **nombre de cada acompañante** (un campo por persona extra, obligatorio) y un mensaje opcional. Queda guardado al instante en el panel.
 5. Si confirma, recibe un **pase QR** con su nombre y el número de personas, para descargar o guardar en el celular.
@@ -87,7 +87,7 @@ Mientras falten datos, la tarjeta no muestra nada inventado:
 
 **`lista/config.js`**:
 - `EVENTO: 'boda01'`, `NOVIOS`, `FECHA_TEXTO`.
-- `TARJETA_URL`: `https://boda-bianca-y-pedro.vercel.app/`, que se usa para armar los enlaces personales.
+- `TARJETA_URL`: `https://boda-bianca-pedro.vercel.app/`, que se usa para armar los enlaces personales.
 - `INACTIVIDAD_MIN`: 30.
 - `MENSAJE`: texto de la invitación por WhatsApp (`{nombre}`, `{pases}`, `{enlace}`).
 
@@ -119,8 +119,8 @@ Proyecto `dgogtngftdqibxrwmgzs`, compartido con los XV y con las demás bodas. T
 
 | Proyecto | Root Directory | Framework / Build |
 |---|---|---|
-| Tarjeta (`boda-bianca-y-pedro`) | `boda/boda01/tarjeta` | Other · sin build |
-| Lista (`boda-bianca-y-pedro-lista`) | `boda/boda01/lista` | Other · sin build |
+| Tarjeta (`boda-bianca-pedro`) | `boda/boda01/tarjeta` | Other · sin build |
+| Lista (`boda-bianca-pedro-lista`) | `boda/boda01/lista` | Other · sin build |
 
 Cada `git push` a `main` vuelve a publicar los dos proyectos. `vercel.json` activa `cleanUrls`; el panel envía `X-Robots-Tag: noindex` para que no aparezca en buscadores.
 
