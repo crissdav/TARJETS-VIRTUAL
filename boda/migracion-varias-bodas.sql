@@ -11,10 +11,12 @@ create index if not exists boda_invitados_evento on public.boda_invitados (event
 -- 2) Los invitados que ya existían pasan a boda01
 update public.boda_invitados set evento = 'boda01' where evento = 'demo';
 
--- 3) El usuario del panel de boda01 queda ligado a boda01
+-- 3) Los usuarios del panel de boda01 quedan ligados a boda01
+--    (bianca&pedro01@gmail.com hay que crearlo ANTES en Authentication → Users → Add user,
+--     con Auto Confirm User; si aún no existe, esta línea no hace nada y se puede volver a correr)
 update auth.users
    set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda","evento":"boda01"}'
- where email = 'lista_boda01@gmail.com';
+ where email in ('lista_boda01@gmail.com', 'bianca&pedro01@gmail.com');
 
 -- 4) Nombres únicos dentro de cada boda (no entre bodas distintas)
 drop index if exists public.boda_invitados_nombre_unico;
@@ -116,5 +118,6 @@ $$;
 revoke execute on function public.boda_registrar(text, boolean, int, text, text[], text, text) from public;
 grant execute on function public.boda_registrar(text, boolean, int, text, text[], text, text) to anon, authenticated;
 
--- Comprobación: debe mostrar los invitados con evento = boda01
-select evento, nombre from public.boda_invitados order by id;
+-- Comprobación: usuarios del panel y su boda (deben decir boda01)
+select email, raw_app_meta_data ->> 'evento' as evento
+  from auth.users where raw_app_meta_data ->> 'panel' = 'boda';

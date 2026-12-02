@@ -16,7 +16,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Evento | `boda01` |
 | Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
 | Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
-| Usuario del panel | `lista_boda01@gmail.com` (`app_metadata`: `{"panel":"boda","evento":"boda01"}`) |
+| Usuarios del panel | `bianca&pedro01@gmail.com` (los novios) y `lista_boda01@gmail.com` (administración), ambos con `app_metadata` `{"panel":"boda","evento":"boda01"}`. Son solo para iniciar sesión: no se verifican ni reciben correos |
 | WhatsApp que recibe las confirmaciones | +51 917 845 115 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
