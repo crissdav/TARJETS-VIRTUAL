@@ -4,6 +4,7 @@
   const $ = s => document.querySelector(s);
   const CFG = window.BODA_PANEL || {};
   const TABLA = 'boda_invitados';
+  const EVENTO = CFG.EVENTO || 'demo';
 
   let db = null;
   let items = [];
@@ -112,7 +113,7 @@
 
   /* ── Datos ──────────────────────────────────────────────── */
   async function cargar() {
-    const { data, error } = await db.from(TABLA).select('*').order('id');
+    const { data, error } = await db.from(TABLA).select('*').eq('evento', EVENTO).order('id');
     if (error) throw error;
     items = data || [];
     ultimaCarga = Date.now();
@@ -499,7 +500,7 @@
       if (estado !== editando.estado) cambios.respondido = estado === 'pendiente' ? null : new Date().toISOString();
       ok = await actualizar(editando.id, cambios, 'Cambios guardados');
     } else {
-      const { error } = await db.from(TABLA).insert({ nombre, pases, telefono, acompanantes: acompanantes.slice(0, pases - 1) });
+      const { error } = await db.from(TABLA).insert({ evento: EVENTO, nombre, pases, telefono, acompanantes: acompanantes.slice(0, pases - 1) });
       ok = !error;
       if (error) {
         if (esRepetido(error)) errorNombre('Ya existe ese invitado.');
@@ -591,7 +592,7 @@
     if (!nuevos.length) { toast('No hay invitados nuevos para agregar'); return; }
     const btn = $('#btnImportarOk');
     btn.disabled = true;
-    const { error } = await db.from(TABLA).insert(nuevos);
+    const { error } = await db.from(TABLA).insert(nuevos.map(n => Object.assign({ evento: EVENTO }, n)));
     btn.disabled = false;
     if (error) { toast(esRepetido(error) ? 'Algún invitado de la lista ya existe. Revisa los nombres.' : (error.message || 'No se pudo agregar la lista')); return; }
     $('#iTexto').value = '';
@@ -963,7 +964,7 @@
 
     const { data } = await db.auth.getSession();
     const meta = data && data.session && data.session.user.app_metadata;
-    if (!meta || meta.panel !== 'boda') { location.href = 'login.html'; return; }
+    if (!meta || meta.panel !== 'boda' || meta.evento !== EVENTO) { location.href = 'login.html'; return; }
 
     /* Volvió después de mucho tiempo (pestaña cerrada o equipo dormido). */
     if (inactivoDemasiado()) { await cerrarPorInactividad(); return; }

@@ -22,7 +22,7 @@
   /* Solo entra quien tenga app_metadata.panel = 'boda'. */
   function esPanel(session) {
     const meta = session && session.user && session.user.app_metadata;
-    return !!meta && meta.panel === 'boda';
+    return !!meta && meta.panel === 'boda' && meta.evento === (CFG.EVENTO || 'demo');
   }
 
   /* Misma regla que el panel: minutos sin usarlo. */
@@ -75,7 +75,7 @@
           $('#pass').select();
         } else if (!esPanel(data.session)) {
           await db.auth.signOut();
-          error('Esta cuenta no tiene acceso a la lista de la boda.');
+          error('Esta cuenta no tiene acceso a la lista de esta boda.');
         } else {
           try { localStorage.setItem('boda-panel-actividad', String(Date.now())); } catch (e) { /* sin almacenamiento */ }
           location.href = 'lista.html';

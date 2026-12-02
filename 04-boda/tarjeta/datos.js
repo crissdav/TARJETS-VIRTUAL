@@ -5,6 +5,11 @@
    Lo marcado con  ← CAMBIAR  son datos de ejemplo.
    ════════════════════════════════════════════════════════════ */
 window.BODA = {
+  /* Identificador de esta boda en la base de datos (el mismo que en
+     lista/config.js). Cada boda usa uno distinto: boda01, boda02…
+     Separa a los invitados de cada boda dentro del mismo Supabase. */
+  EVENTO: 'demo',
+
   NOVIA: 'Nombre de la novia',                     // ← CAMBIAR
   NOVIO: 'Nombre del novio',                     // ← CAMBIAR
   /* Fecha y hora de la ceremonia (hora local, formato AAAA-MM-DDTHH:MM). */

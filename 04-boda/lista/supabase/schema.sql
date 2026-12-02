@@ -1,12 +1,17 @@
--- Lista de invitados · Boda
+-- Lista de invitados · Bodas
 -- Ejecutar en el SQL Editor de Supabase. Se puede volver a correr sin
 -- borrar datos. Usa el prefijo boda_ para convivir con otros proyectos
 -- (p. ej. los XV) dentro del mismo proyecto de Supabase.
+--
+-- VARIAS BODAS EN LA MISMA TABLA: cada invitado lleva su «evento»
+-- (boda01, boda02…). La tarjeta y el panel de cada boda solo ven los suyos.
 
 create extension if not exists unaccent with schema extensions;
 
 create table if not exists public.boda_invitados (
   id          bigint generated always as identity primary key,
+  -- A qué boda pertenece (EVENTO en datos.js y config.js).
+  evento      text not null default 'demo' check (evento ~ '^[a-z0-9_-]{1,40}$'),
   -- Código del enlace personal (?i=codigo) y del pase QR.
   codigo      text not null unique default substr(replace(gen_random_uuid()::text, '-', ''), 1, 10),
   nombre      text not null,
@@ -29,6 +34,8 @@ create table if not exists public.boda_invitados (
 -- Para bases creadas con una versión anterior de este archivo.
 alter table public.boda_invitados add column if not exists acompanantes text[] not null default '{}';
 alter table public.boda_invitados add column if not exists presentes int[] not null default '{}';
+alter table public.boda_invitados add column if not exists evento text not null default 'demo';
+create index if not exists boda_invitados_evento on public.boda_invitados (evento);
 
 -- Nombres únicos: "Juan Pérez", "juan perez" y "Juan  Pérez " cuentan como el mismo.
 create or replace function public.boda_clave(t text)
@@ -41,25 +48,33 @@ as $$
   select lower(regexp_replace(btrim(extensions.unaccent('extensions.unaccent'::regdictionary, coalesce(t, ''))), '\s+', ' ', 'g'));
 $$;
 
+-- Únicos dentro de cada boda (dos bodas distintas sí pueden tener el mismo nombre).
+drop index if exists public.boda_invitados_nombre_unico;
 do $$
 begin
-  create unique index if not exists boda_invitados_nombre_unico
-    on public.boda_invitados (public.boda_clave(nombre));
+  create unique index if not exists boda_invitados_evento_nombre_unico
+    on public.boda_invitados (evento, public.boda_clave(nombre));
 exception when unique_violation then
-  raise notice 'Hay nombres repetidos en boda_invitados. Corrígelos en el panel y vuelve a correr este archivo.';
+  raise notice 'Hay nombres repetidos en una misma boda. Corrígelos en el panel y vuelve a correr este archivo.';
 end $$;
 
 alter table public.boda_invitados enable row level security;
 
--- Solo el usuario marcado con app_metadata.panel = 'boda' entra al panel.
+-- Cada usuario del panel solo ve y cambia los invitados de SU boda:
+-- app_metadata.panel = 'boda' y app_metadata.evento = el evento del invitado.
 drop policy if exists "boda panel lee"    on public.boda_invitados;
 drop policy if exists "boda panel agrega" on public.boda_invitados;
 drop policy if exists "boda panel edita"  on public.boda_invitados;
 drop policy if exists "boda panel borra"  on public.boda_invitados;
-create policy "boda panel lee"    on public.boda_invitados for select to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda');
-create policy "boda panel agrega" on public.boda_invitados for insert to authenticated with check ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda');
-create policy "boda panel edita"  on public.boda_invitados for update to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda');
-create policy "boda panel borra"  on public.boda_invitados for delete to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda');
+create policy "boda panel lee" on public.boda_invitados for select to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+create policy "boda panel agrega" on public.boda_invitados for insert to authenticated
+  with check ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+create policy "boda panel edita" on public.boda_invitados for update to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'))
+  with check (evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
+create policy "boda panel borra" on public.boda_invitados for delete to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'panel') = 'boda' and evento = (auth.jwt() -> 'app_metadata' ->> 'evento'));
 
 -- ── Funciones públicas que usa la tarjeta (rol anon) ──────────────
 -- La tabla no tiene policies para anon: solo se llega a ella por aquí.
@@ -71,6 +86,7 @@ drop function if exists public.boda_responder(text, boolean, int, text, text[]);
 drop function if exists public.boda_registrar(text, boolean, int, text);
 drop function if exists public.boda_registrar(text, boolean, int, text, text[]);
 drop function if exists public.boda_registrar(text, boolean, int, text, text[], text);
+drop function if exists public.boda_registrar(text, boolean, int, text, text[], text, text);
 
 -- Limpia la lista de acompañantes: sin vacíos, máx. 80 letras c/u y
 -- como mucho p_max nombres.
@@ -146,7 +162,7 @@ $$;
 --    Devuelve el código de su pase.
 create or replace function public.boda_registrar(
   p_nombre text, p_asiste boolean default true, p_asistentes int default 1, p_mensaje text default null,
-  p_acompanantes text[] default '{}', p_codigo text default null)
+  p_acompanantes text[] default '{}', p_codigo text default null, p_evento text default 'demo')
 returns text
 language plpgsql
 security definer
@@ -157,11 +173,15 @@ declare
   v_cant   int  := least(greatest(coalesce(p_asistentes, 1), 1), 10);
   v_msg    text := nullif(left(btrim(coalesce(p_mensaje, '')), 500), '');
   v_propio text := nullif(lower(btrim(coalesce(p_codigo, ''))), '');
+  v_evento text := lower(btrim(coalesce(p_evento, '')));
   v_acomp  text[];
   v_codigo text;
 begin
   if v_nombre is null then
     return null;
+  end if;
+  if v_evento !~ '^[a-z0-9_-]{1,40}$' then
+    raise exception 'evento_invalido';
   end if;
   if not coalesce(p_asiste, true) then
     v_cant := 1;
@@ -172,12 +192,13 @@ begin
   if v_propio is not null then
     select i.codigo into v_codigo
       from public.boda_invitados i
-     where i.codigo = v_propio and i.origen = 'tarjeta';
+     where i.codigo = v_propio and i.origen = 'tarjeta' and i.evento = v_evento;
   end if;
 
   -- El nombre ya lo tiene otro invitado
   if exists (select 1 from public.boda_invitados i
-              where public.boda_clave(i.nombre) = public.boda_clave(v_nombre)
+              where i.evento = v_evento
+                and public.boda_clave(i.nombre) = public.boda_clave(v_nombre)
                 and (v_codigo is null or i.codigo <> v_codigo)) then
     raise exception 'ya_existe' using hint = 'Ya existe un invitado con ese nombre';
   end if;
@@ -194,8 +215,8 @@ begin
              respondido   = now()
        where codigo = v_codigo;
     else
-      insert into public.boda_invitados (nombre, pases, estado, asistentes, acompanantes, mensaje, origen, respondido)
-      values (v_nombre, v_cant,
+      insert into public.boda_invitados (evento, nombre, pases, estado, asistentes, acompanantes, mensaje, origen, respondido)
+      values (v_evento, v_nombre, v_cant,
               case when p_asiste then 'asiste' else 'no_asiste' end,
               case when p_asiste then v_cant else 0 end,
               v_acomp, v_msg, 'tarjeta', now())
@@ -212,15 +233,15 @@ $$;
 
 revoke execute on function public.boda_invitacion(text) from public;
 revoke execute on function public.boda_responder(text, boolean, int, text, text[]) from public;
-revoke execute on function public.boda_registrar(text, boolean, int, text, text[], text) from public;
+revoke execute on function public.boda_registrar(text, boolean, int, text, text[], text, text) from public;
 grant execute on function public.boda_invitacion(text) to anon, authenticated;
 grant execute on function public.boda_responder(text, boolean, int, text, text[]) to anon, authenticated;
-grant execute on function public.boda_registrar(text, boolean, int, text, text[], text) to anon, authenticated;
+grant execute on function public.boda_registrar(text, boolean, int, text, text[], text, text) to anon, authenticated;
 
--- ── Dar acceso al panel ───────────────────────────────────────────
+-- ── Dar acceso al panel de UNA boda ───────────────────────────────
 -- 1. Authentication → Users → Add user (correo + contraseña, Auto Confirm).
--- 2. Corre esto con ese correo:
+-- 2. Corre esto con ese correo y el evento de esa boda:
 --
 -- update auth.users
---    set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda"}'
+--    set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"panel":"boda","evento":"boda01"}'
 --  where email = 'correo-de-los-novios@ejemplo.com';

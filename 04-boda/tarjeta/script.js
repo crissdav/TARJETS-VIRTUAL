@@ -567,7 +567,8 @@
           const anterior = leerGuardado();
           r.codigo = await rpc('boda_registrar', {
             p_nombre: nombre, p_asiste: asiste, p_asistentes: r.personas, p_mensaje: r.mensaje,
-            p_acompanantes: r.acompanantes, p_codigo: (anterior && anterior.codigo) || null
+            p_acompanantes: r.acompanantes, p_codigo: (anterior && anterior.codigo) || null,
+            p_evento: D.EVENTO || 'demo'
           });
         }
         r.guardado = true;
