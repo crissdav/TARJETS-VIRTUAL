@@ -78,9 +78,82 @@
     Flora.pintarTodo();
   }
 
+  /* ── Papel rasgado ──
+     Máscara SVG con bordes irregulares (como papel cortado a mano).
+     lados: qué bordes van rasgados ('arriba', 'abajo', 'izq', 'der'). */
+  function azarDe(semilla) {
+    let s = semilla % 2147483647 || 7;
+    return () => (s = (s * 16807) % 2147483647) / 2147483647;
+  }
+  function mascaraRota(semilla, lados) {
+    const rnd = azarDe(semilla);
+    const roto = l => lados.indexOf(l) >= 0;
+    /* Recorrido aleatorio continuo: el corte sube y baja suave, con
+       algunos "mordiscos" más hondos, como papel rasgado a mano. */
+    const borde = (fijo, desde, hasta, eje, hacia) => {
+      const pts = [];
+      const max = eje === 'arriba' || eje === 'abajo' ? 3.4 : 2.6;
+      let prof = rnd() * max * 0.5;
+      for (let t = desde; hacia > 0 ? t <= hasta : t >= hasta; t += (0.7 + rnd() * 1.1) * hacia) {
+        if (roto(eje)) {
+          prof += (rnd() - 0.5) * 1.1;
+          if (rnd() < 0.06) prof += rnd() * 1.6;          // mordisco
+          prof = Math.min(max, Math.max(0.2, prof));
+        } else {
+          prof = 0;
+        }
+        const v = fijo + (fijo < 50 ? prof : -prof);
+        pts.push(eje === 'arriba' || eje === 'abajo' ? [t, v] : [v, t]);
+      }
+      return pts;
+    };
+    const pts = [].concat(
+      borde(0, 0, 100, 'arriba', 1),
+      borde(100, 0, 100, 'der', 1),
+      borde(100, 100, 0, 'abajo', -1),
+      borde(0, 100, 0, 'izq', -1)
+    );
+    const d = 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + d + '"/></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  function aplicarPapel(nodo, semilla, lados) {
+    const m = mascaraRota(semilla, lados);
+    nodo.style.webkitMaskImage = m;
+    nodo.style.maskImage = m;
+  }
+
+  /* Estilos y tamaños del collage (se repiten en ciclo). */
+  const ESTILOS_PAPEL = [
+    { estilo: 'roto', lados: ['arriba', 'der', 'abajo', 'izq'], tam: 'grande' },
+    { estilo: 'roto-ab', lados: ['arriba', 'abajo'], tam: '' },
+    { estilo: 'polaroid', lados: [], tam: 'alta' },
+    { estilo: 'cinta', lados: ['arriba', 'abajo', 'der'], tam: '' },
+    { estilo: 'roto-ab', lados: ['arriba', 'abajo'], tam: 'ancha' },
+    { estilo: 'roto', lados: ['izq', 'der', 'abajo'], tam: '' }
+  ];
+
+  /* ── Fotos de fondo (detrás de algunas secciones, con velo azul) ── */
+  function fondos() {
+    const mapa = D.FONDOS || {};
+    Object.keys(mapa).forEach(clave => {
+      const sec = { portada: '#portada', cuenta: '#secCuenta', confirmar: '#confirmar' }[clave];
+      const src = mapa[clave];
+      if (!sec || !src || !$(sec)) return;
+      const img = new Image();
+      img.onload = () => {
+        $(sec).style.setProperty('--fondo', 'url("' + src + '")');
+        $(sec).classList.add('con-fondo');
+      };
+      img.src = src;   /* si no existe, la sección queda como está */
+    });
+  }
+
   /* ── Fotos ── */
   function fotos() {
+    fondos();
     if (D.FOTO_PORTADA) {
+      aplicarPapel($('#portadaPapel'), 4242, ['arriba', 'abajo', 'der']);
       /* Si la foto no existe, la portada queda sin foto (sin imagen rota). */
       $('#portadaImg').onerror = () => {
         $('#portadaFoto').hidden = true;
@@ -104,8 +177,11 @@
       if (window.BodaFX) BodaFX.refrescar();
     };
     lista.forEach((src, i) => {
-      const b = el('button', 'galeria-item reveal');
+      const tipo = ESTILOS_PAPEL[i % ESTILOS_PAPEL.length];
+      const b = el('button', 'galeria-item reveal papel-' + tipo.estilo + (tipo.tam ? ' tam-' + tipo.tam : ''));
       b.type = 'button';
+      /* Cada foto un poco inclinada, distinta de la anterior */
+      b.style.setProperty('--giro', (((i * 37) % 7) - 3) * 0.9 + 'deg');
       b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
       const img = el('img');
       img.src = src;
@@ -113,7 +189,10 @@
       img.decoding = 'async';
       img.onload = () => listo(true);
       img.onerror = () => { b.remove(); listo(false); };
-      b.appendChild(img);
+      const papel = el('span', 'papel');
+      if (tipo.lados.length) aplicarPapel(papel, 1000 + i * 97, tipo.lados);
+      papel.appendChild(img);
+      b.appendChild(papel);
       b.addEventListener('click', () => {
         $('#visorImg').src = src;
         $('#visorFoto').hidden = false;

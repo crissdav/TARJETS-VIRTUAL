@@ -23,7 +23,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Regalos | BCP Soles, CCI y Yape (con botón Copiar) |
 | Fecha | **sábado 16 de enero de 2027** (`FECHA` en `datos.js`) · confirmar antes del 31 de diciembre de 2026 |
 | Diseño | **Dusty Blue** en acuarela: fondo en degradado azul/gris claro, manchas y marcos sombreados tipo acuarela (sin flores en las esquinas), sello azul «BP» |
-| Fotos | carpeta `tarjeta/fotos/`: `portada.jpg` y `foto-01.jpg` … `foto-12.jpg` (pendientes) |
+| Fotos | carpeta `tarjeta/fotos/` (pendientes): `portada.jpg` y `foto-01.jpg` … `foto-12.jpg` en **papel rasgado** (collage con tamaños y estilos distintos: rasgado, polaroid, con cinta) y fotos de fondo `fondo-portada.jpg`, `fondo-cuenta.jpg`, `fondo-confirmar.jpg` con velo azul. Ver `tarjeta/fotos/LEEME.txt` |
 | Hora, ciudad, lugares, direcciones e itinerario | **por confirmar** |
 | Música | `tarjeta/musica_boda_01.mp3` (1,1 MB, 47 s en bucle): suena al abrir el sobre |
 

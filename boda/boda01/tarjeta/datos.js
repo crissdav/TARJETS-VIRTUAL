@@ -89,6 +89,13 @@ window.BODA = {
      Las que no estén no se muestran; si no hay ninguna, la sección se oculta. */
   FOTO_PORTADA: 'fotos/portada.jpg',
   HISTORIA: 'Cada momento juntos nos trajo hasta aquí.',
+  /* Fotos de fondo (con un velo azul encima para que el texto se lea).
+     Las que no existan se ignoran. */
+  FONDOS: {
+    portada: 'fotos/fondo-portada.jpg',
+    cuenta: 'fotos/fondo-cuenta.jpg',
+    confirmar: 'fotos/fondo-confirmar.jpg'
+  },
   GALERIA: [
     'fotos/foto-01.jpg', 'fotos/foto-02.jpg', 'fotos/foto-03.jpg',
     'fotos/foto-04.jpg', 'fotos/foto-05.jpg', 'fotos/foto-06.jpg',

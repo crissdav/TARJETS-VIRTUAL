@@ -2,10 +2,20 @@ FOTOS DE LA TARJETA (boda01)
 
 Copia aqui las fotos de los novios, en formato .jpg, con estos nombres:
 
-  portada.jpg            -> va dentro del arco de la portada (mejor vertical)
-  foto-01.jpg ... foto-12.jpg  -> seccion "Nuestra historia" (galeria)
+  portada.jpg                  -> foto principal en papel rasgado, dentro del arco
+                                  de la portada (mejor vertical)
+  foto-01.jpg ... foto-12.jpg  -> collage "Nuestra historia": cada foto en papel
+                                  rasgado, con tamanos y estilos distintos
+                                  (grande, alta, ancha, polaroid, con cinta)
+  fondo-portada.jpg            -> foto de fondo detras de la portada
+  fondo-cuenta.jpg             -> foto de fondo detras de la cuenta regresiva
+  fondo-confirmar.jpg          -> foto de fondo detras de "Confirma tu asistencia"
 
 - No hace falta usar todas: las que no esten no se muestran.
 - Si no hay ninguna foto-XX.jpg, la seccion de fotos se oculta sola.
+- Los fondos llevan un velo azul claro encima para que el texto se lea bien;
+  conviene usar fotos tranquilas (paisaje, manos, detalles), no primeros planos.
+- El orden del collage sigue los numeros: foto-01 sale grande, foto-03 alta,
+  foto-05 ancha, y asi se repite el patron cada 6 fotos.
 - Recomendado: fotos de 1200 a 1600 px de ancho y menos de 500 KB cada una,
   para que la tarjeta cargue rapido en el celular.

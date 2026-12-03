@@ -85,6 +85,9 @@ window.BODA = {
      FOTO_PORTADA va dentro del arco de la portada (vertical queda mejor). */
   FOTO_PORTADA: '',                       // ej.: 'fotos/portada.jpg'
   HISTORIA: 'Cada momento juntos nos trajo hasta aquí.',
+  /* Fotos de fondo con velo claro (opcional). Ej.: { portada: 'fotos/fondo-portada.jpg',
+     cuenta: 'fotos/fondo-cuenta.jpg', confirmar: 'fotos/fondo-confirmar.jpg' } */
+  FONDOS: {},
   GALERIA: [],                            // ej.: ['fotos/1.jpg', 'fotos/2.jpg', 'fotos/3.jpg']
 
   /* Hospedaje para invitados de fuera (opcional). [] = se oculta. */
