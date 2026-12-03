@@ -1,6 +1,7 @@
 /* ── Configuración del panel ─────────────────────────────────
    Supabase: Settings → API (los mismos dos valores que en
    tarjeta/datos.js). La anon key es pública: la protege RLS. */
+/* Versión del panel: 2026-12-03 (botón para mostrar/ocultar la contraseña). */
 window.BODA_PANEL = {
   /* Identificador de esta boda (el mismo que en tarjeta/datos.js).
      El usuario del panel debe tener app_metadata.evento con este valor. */
