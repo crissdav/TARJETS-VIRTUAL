@@ -254,6 +254,8 @@
       };
       $('#portadaImg').src = D.FOTO_PORTADA;
       $('#portadaImg').alt = 'Foto de ' + D.NOVIA + ' y ' + D.NOVIO;
+      /* Se decodifica mientras el sobre sigue cerrado: al abrirlo la foto ya está lista y no traba la entrada */
+      if ($('#portadaImg').decode) $('#portadaImg').decode().catch(() => {});
       $('#portadaFoto').hidden = false;
       $('#portada').classList.add('con-foto');
     }
@@ -591,7 +593,8 @@
       $('#sobre').classList.add('fuera');
       document.body.classList.remove('cerrado');
       window.scrollTo(0, 0);
-      if (window.BodaFX && BodaFX.activo()) BodaFX.portada();
+      /* Dos cuadros de espera: el navegador termina de pintar la tarjeta y la animación arranca suave */
+      if (window.BodaFX && BodaFX.activo()) requestAnimationFrame(() => requestAnimationFrame(BodaFX.portada));
       else $$('.portada .intro, .portada .nombre').forEach(n => n.classList.add('visible'));
       if (window.BodaFX) BodaFX.refrescar();
     }, reducido ? 0 : 2900);

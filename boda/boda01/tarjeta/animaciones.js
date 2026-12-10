@@ -116,7 +116,9 @@ window.BodaFX = (function () {
   function prepararPortada() {
     gsap.set('.portada .intro', { opacity: 0, y: 18 });
     gsap.set('.portada .amp', { scale: 0.4 });
-    gsap.set('.portada .nombre', { clipPath: 'inset(-20% 100% -20% 0)' });
+    // Solo opacidad y transform: la GPU los anima sin redibujar las letras (fluido en móvil)
+    gsap.set('.portada .nombre', { opacity: 0, y: 26, scale: 0.97, force3D: true });
+    gsap.set('.portada .intro, .portada .nombre', { willChange: 'transform, opacity' });
     gsap.set('.fecha-linea', { scaleX: 0 });
     gsap.set('.portada-flor', { opacity: 0, scale: 0.75, rotate: i => (i ? 10 : -10) });
     // pathLength="1": el trazo se mide en proporción, sin importar cuánto se estire el arco
@@ -127,17 +129,21 @@ window.BodaFX = (function () {
   function portada() {
     if (!ok) return;
     const nombres = gsap.utils.toArray('.portada .nombre');
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.to('.portada-flor', { opacity: 1, scale: 1, rotate: 0, duration: 1.8, stagger: 0.15 }, 0)
-      .to('.arco-linea', { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.25 }, 0.1)
-      .to('.portada-foto', { opacity: 1, y: 0, duration: 1.2 }, 0.4)
-      .to('.portada .eyebrow', { opacity: 1, y: 0, duration: 0.9 }, 0.6)
-      .to(nombres[0] || {}, { clipPath: 'inset(-20% 0% -20% 0)', duration: 1.5, ease: 'power2.inOut' }, 0.9)
-      .to('.portada .amp', { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'back.out(2)' }, 2.1)
-      .to(nombres[1] || {}, { clipPath: 'inset(-20% 0% -20% 0)', duration: 1.5, ease: 'power2.inOut' }, 2.3)
-      .to('.portada-fecha', { opacity: 1, y: 0, duration: 0.9 }, 3.4)
-      .to('.fecha-linea', { scaleX: 1, duration: 1, ease: 'power2.out' }, 3.5)
-      .to('.portada-ciudad, .portada-invitado, .bajar', { opacity: 1, y: 0, duration: 0.8, stagger: 0.15 }, 3.7);
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.out', force3D: true },
+      // al terminar se quita will-change para no gastar memoria de GPU
+      onComplete: () => gsap.set('.portada .intro, .portada .nombre', { clearProps: 'willChange' })
+    });
+    tl.to('.portada-flor', { opacity: 1, scale: 1, rotate: 0, duration: 1.4, stagger: 0.1 }, 0)
+      .to('.arco-linea', { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: 0.2 }, 0)
+      .to('.portada-foto', { opacity: 1, y: 0, duration: 0.9 }, 0.1)
+      .to('.portada .eyebrow', { opacity: 1, y: 0, duration: 0.7 }, 0.3)
+      .to(nombres[0] || {}, { opacity: 1, y: 0, scale: 1, duration: 0.9 }, 0.45)
+      .to('.portada .amp', { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(2)' }, 0.75)
+      .to(nombres[1] || {}, { opacity: 1, y: 0, scale: 1, duration: 0.9 }, 0.85)
+      .to('.portada-fecha', { opacity: 1, y: 0, duration: 0.7 }, 1.25)
+      .to('.fecha-linea', { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 1.3)
+      .to('.portada-ciudad, .portada-invitado, .bajar', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, 1.45);
   }
 
   /* ── Animaciones al hacer scroll ─────────────────────────── */
