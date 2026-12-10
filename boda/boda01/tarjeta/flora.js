@@ -276,9 +276,27 @@ window.Flora = (function () {
     return svg;
   }
 
+  /* La acuarela usa filtros SVG (ruido + desplazamiento + desenfoque). Dentro de la
+     página Safari los recalcula en cada cuadro mientras algo se anima y la entrada se
+     traba. Como <img> el navegador la pinta una sola vez y luego solo la mueve.
+     El lienzo se amplía 15% por lado para no recortar salpicaduras ni bordes. */
+  function comoImagen(svg) {
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    svg.setAttribute('viewBox', '-60 -60 520 520');
+    svg.setAttribute('width', '520');
+    svg.setAttribute('height', '520');
+    const img = document.createElement('img');
+    img.className = svg.getAttribute('class') + ' flora-img';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async';
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    return img;
+  }
+
   function crear(tipo, semilla) {
     instalarDefs();
-    if (tipo === 'acuarela' || tipo === 'acuarela-centro') return acuarela(semilla, tipo === 'acuarela-centro');
+    if (tipo === 'acuarela' || tipo === 'acuarela-centro') return comoImagen(acuarela(semilla, tipo === 'acuarela-centro'));
     const c = COMPOSICIONES[tipo] || COMPOSICIONES.ramita;
     const svg = el('svg', { viewBox: c.vb, class: 'flora flora-' + tipo, 'aria-hidden': 'true', focusable: 'false' });
     const g = el('g', {}, svg);
