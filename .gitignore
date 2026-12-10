@@ -2,3 +2,9 @@
 
 # Credenciales locales: NUNCA se suben (el repositorio es público)
 *.local.md
+
+# Fotos originales sin optimizar (solo se suben las versiones reducidas)
+boda/*/tarjeta/fotos/DSC*
+boda/*/tarjeta/fotos/IMG*
+boda/*/tarjeta/fotos/WhatsApp*
+boda/*/tarjeta/fotos/originales/

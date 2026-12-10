@@ -172,7 +172,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .arco-linea { fill: none; stroke: var(--oro); stroke-width: 1.4; opacity: .75; }
 .arco-linea.fina { stroke-width: .8; opacity: .5; }
 /* Foto de portada en papel rasgado */
-.portada-foto { width: 80%; aspect-ratio: 4 / 5; margin: -24px auto 22px; rotate: -2deg; filter: drop-shadow(0 14px 16px rgba(46, 66, 88, .25)) drop-shadow(0 2px 3px rgba(46, 66, 88, .15)); }
+.portada-foto { width: 72%; aspect-ratio: 4 / 5; margin: 0 auto 22px; rotate: -1deg; filter: drop-shadow(0 14px 16px rgba(46, 66, 88, .25)) drop-shadow(0 2px 3px rgba(46, 66, 88, .15)); }
 .papel-portada { padding: 12px 10px 14px; }
 .nombres { font-family: var(--f-script); font-weight: 400; color: var(--bosque); font-size: clamp(62.5px, 17.3vw, 106px); line-height: 1.05; }
 .nombres span { display: block; }
@@ -281,6 +281,14 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .it-texto { color: var(--suave); font-size: 21.5px; }
 
 /* ── Galería ── */
+/* Fotos sueltas entre secciones: impresas en papel, a un lado, inclinadas */
+.foto-suelta { position: relative; z-index: 3; max-width: 720px; margin: -28px auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.foto-suelta .galeria-item { width: min(72%, 320px); aspect-ratio: 4 / 5; }
+.foto-suelta figcaption { margin-top: 10px; font-family: var(--f-script); font-size: 30px; color: var(--salvia-osc); line-height: 1.1; padding: 0 6%; }
+@media (min-width: 768px) {
+  .foto-suelta .galeria-item { width: 340px; }
+}
+
 /* Collage de fotos en papel rasgado: tamaños y estilos distintos */
 .galeria { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; grid-auto-flow: dense; gap: 18px 14px; padding: 6px 4px 14px; }
 .galeria-item {

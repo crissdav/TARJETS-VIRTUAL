@@ -91,16 +91,19 @@ window.BODA = {
   HISTORIA: 'Cada momento juntos nos trajo hasta aquí.',
   /* Fotos de fondo (con un velo azul encima para que el texto se lea).
      Las que no existan se ignoran. */
-  FONDOS: {
-    portada: 'fotos/fondo-portada.jpg',
-    cuenta: 'fotos/fondo-cuenta.jpg',
-    confirmar: 'fotos/fondo-confirmar.jpg'
-  },
-  GALERIA: [
-    'fotos/foto-01.jpg', 'fotos/foto-02.jpg', 'fotos/foto-03.jpg',
-    'fotos/foto-04.jpg', 'fotos/foto-05.jpg', 'fotos/foto-06.jpg',
-    'fotos/foto-07.jpg', 'fotos/foto-08.jpg', 'fotos/foto-09.jpg',
-    'fotos/foto-10.jpg', 'fotos/foto-11.jpg', 'fotos/foto-12.jpg'
+  /* Fotos de fondo con velo azul (opcional): { portada, cuenta, confirmar }.
+     Sin fondos por ahora: las 4 fotos ya se usan en portada y collage. */
+  FONDOS: {},
+  /* Sin galería agrupada: las fotos van repartidas por la tarjeta (FOTOS_SUELTAS). */
+  GALERIA: [],
+
+  /* Fotos sueltas entre secciones, en papel rasgado.
+     despues: frase | cuenta | calendario | padres | lugares | itinerario | dress | regalos
+     lado: izq | der · estilo: roto | roto-ab | polaroid | cinta · texto: opcional */
+  FOTOS_SUELTAS: [
+    { src: 'fotos/foto-02.jpg', despues: 'frase', lado: 'izq', estilo: 'polaroid' },                        // beso sentados
+    { src: 'fotos/foto-01.jpg', despues: 'calendario', lado: 'der', estilo: 'roto', pos: 'center 60%' },    // junto al árbol
+    { src: 'fotos/foto-03.jpg', despues: 'itinerario', lado: 'izq', estilo: 'cinta' }                      // caminando de la mano
   ],
 
   /* Hospedaje para invitados de fuera (opcional). [] = se oculta. */

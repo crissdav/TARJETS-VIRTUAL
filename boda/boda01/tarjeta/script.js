@@ -149,8 +149,96 @@
     });
   }
 
+  /* ── Arco de la portada ──
+     Se dibuja al tamaño real de la caja: arriba siempre un semicírculo,
+     y la foto empieza donde el arco ya es más ancho que ella (así ninguna
+     punta se sale de la línea). */
+  function ajustarArco() {
+    const c = $('.portada-centro');
+    const svg = c && c.querySelector('.arco');
+    if (!svg) return;
+    const W = c.clientWidth;
+    const foto = $('#portadaFoto');
+    if (foto && !foto.hidden && W) {
+      const fw = foto.offsetWidth;
+      const R2 = (W - 24) / 2;                       // radio de la línea interior
+      const mitad = fw / 2 + fw * 0.02 + 10;          // media foto + inclinación + margen
+      const d = Math.sqrt(Math.max(0, R2 * R2 - mitad * mitad));
+      const arriba = Math.ceil(R2 + 12 - d);          // alto donde el arco ya cabe la foto
+      const pad = parseFloat(getComputedStyle(c).paddingTop) || 0;
+      const margen = Math.max(0, arriba - pad) + 'px';
+      if (foto.style.marginTop !== margen) foto.style.marginTop = margen;
+    }
+    const H = c.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const arco = (inset) => {
+      const R = (W - inset * 2) / 2;
+      const cy = R + inset;
+      return 'M' + inset + ' ' + H + ' V' + cy.toFixed(1) + ' A' + R.toFixed(1) + ' ' + R.toFixed(1) +
+        ' 0 0 1 ' + (W - inset) + ' ' + cy.toFixed(1) + ' V' + H;
+    };
+    const lineas = svg.querySelectorAll('.arco-linea');
+    if (lineas[0]) lineas[0].setAttribute('d', arco(2));
+    if (lineas[1]) lineas[1].setAttribute('d', arco(12));
+  }
+  function iniciarArco() {
+    ajustarArco();
+    let pendiente = false;
+    const programar = () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; ajustarArco(); });
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(programar).observe($('.portada-centro'));
+    window.addEventListener('resize', programar);
+    $('#portadaImg').addEventListener('load', programar);
+  }
+
+  /* ── Fotos sueltas repartidas por la tarjeta ──
+     D.FOTOS_SUELTAS: [{ src, despues: 'frase'|'cuenta'|'calendario'|'padres'|'lugares'|
+       'itinerario'|'dress'|'regalos', lado: 'izq'|'der', estilo: 'roto'|'roto-ab'|'polaroid'|'cinta',
+       texto: 'opcional', pos: 'center 40%' }] */
+  const SECCIONES = {
+    frase: '#frase', cuenta: '#secCuenta', calendario: '#secCalendario', padres: '#secPadres',
+    lugares: '#secLugares', itinerario: '#secItinerario', dress: '#secDress', regalos: '#secRegalos'
+  };
+  function fotosSueltas() {
+    const LADOS = { roto: ['arriba', 'der', 'abajo', 'izq'], 'roto-ab': ['arriba', 'abajo'], polaroid: [], cinta: ['arriba', 'abajo', 'der'] };
+    (D.FOTOS_SUELTAS || []).forEach((f, i) => {
+      const ancla = $(SECCIONES[f.despues] || '');
+      if (!ancla || !f.src) return;
+      const lado = f.lado === 'der' ? 'der' : 'izq';
+      const estilo = f.estilo || 'roto';
+      const fig = el('figure', 'foto-suelta reveal lado-' + lado);
+      const marco = el('button', 'galeria-item papel-' + estilo);
+      marco.type = 'button';
+      marco.setAttribute('aria-label', 'Ver foto en grande');
+      marco.style.setProperty('--giro', (lado === 'izq' ? -1 : 1) * (2 + (i % 2) * 1.5) + 'deg');
+      const papel = el('span', 'papel');
+      if ((LADOS[estilo] || []).length) aplicarPapel(papel, 2000 + i * 131, LADOS[estilo]);
+      const img = el('img');
+      img.alt = 'Foto de ' + D.NOVIA + ' y ' + D.NOVIO;
+      img.decoding = 'async';
+      img.loading = 'lazy';
+      if (f.pos) img.style.objectPosition = f.pos;
+      img.onerror = () => fig.remove();   /* si la foto no está, no queda hueco */
+      img.src = f.src;
+      papel.appendChild(img);
+      marco.appendChild(papel);
+      marco.addEventListener('click', () => {
+        $('#visorImg').src = f.src;
+        $('#visorFoto').hidden = false;
+      });
+      fig.appendChild(marco);
+      if (f.texto) fig.appendChild(el('figcaption', '', f.texto));
+      ancla.insertAdjacentElement('afterend', fig);
+    });
+  }
+
   /* ── Fotos ── */
   function fotos() {
+    fotosSueltas();
     fondos();
     if (D.FOTO_PORTADA) {
       aplicarPapel($('#portadaPapel'), 4242, ['arriba', 'abajo', 'der']);
@@ -164,8 +252,14 @@
       $('#portadaFoto').hidden = false;
       $('#portada').classList.add('con-foto');
     }
-    const lista = (D.GALERIA || []).filter(Boolean);
-    if (!lista.length) return;
+    /* Cada foto puede ser un texto ('fotos/foto-01.jpg') o un objeto
+       { src, tam: 'grande'|'alta'|'ancha'|'', estilo: 'roto'|'roto-ab'|'polaroid'|'cinta', pos: 'center 30%' } */
+    const lista = (D.GALERIA || []).filter(Boolean).map(x => (typeof x === 'string' ? { src: x } : x));
+    if (!lista.length) {
+      $('#visorFoto').addEventListener('click', () => { $('#visorFoto').hidden = true; });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#visorFoto').hidden = true; });
+      return;
+    }
     $('#secGaleria').hidden = false;
     const cont = $('#galeria');
     let pendientes = lista.length;
@@ -176,8 +270,16 @@
       if (--pendientes === 0 && !visibles) $('#secGaleria').hidden = true;
       if (window.BodaFX) BodaFX.refrescar();
     };
-    lista.forEach((src, i) => {
-      const tipo = ESTILOS_PAPEL[i % ESTILOS_PAPEL.length];
+    const LADOS = { roto: ['arriba', 'der', 'abajo', 'izq'], 'roto-ab': ['arriba', 'abajo'], polaroid: [], cinta: ['arriba', 'abajo', 'der'] };
+    lista.forEach((foto, i) => {
+      const src = foto.src;
+      const ciclo = ESTILOS_PAPEL[i % ESTILOS_PAPEL.length];
+      const estilo = foto.estilo || ciclo.estilo;
+      const tipo = {
+        estilo,
+        lados: foto.estilo ? (LADOS[estilo] || []) : ciclo.lados,
+        tam: foto.tam !== undefined ? foto.tam : ciclo.tam
+      };
       const b = el('button', 'galeria-item reveal papel-' + tipo.estilo + (tipo.tam ? ' tam-' + tipo.tam : ''));
       b.type = 'button';
       /* Cada foto un poco inclinada, distinta de la anterior */
@@ -185,6 +287,7 @@
       b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
       const img = el('img');
       img.src = src;
+      if (foto.pos) img.style.objectPosition = foto.pos;
       img.alt = 'Foto ' + (i + 1) + ' de ' + D.NOVIA + ' y ' + D.NOVIO;
       img.decoding = 'async';
       img.onload = () => listo(true);
@@ -885,6 +988,7 @@
     rellenar();
     flores();
     fotos();
+    iniciarArco();
     iniciarCuenta();
     calendario();
     padres();
