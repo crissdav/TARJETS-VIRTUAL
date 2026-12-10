@@ -85,7 +85,8 @@
     let s = semilla % 2147483647 || 7;
     return () => (s = (s * 16807) % 2147483647) / 2147483647;
   }
-  function mascaraRota(semilla, lados) {
+  function mascaraRota(semilla, lados, extra) {
+    extra = extra || 0;
     const rnd = azarDe(semilla);
     const roto = l => lados.indexOf(l) >= 0;
     /* Recorrido aleatorio continuo: el corte sube y baja suave, con
@@ -102,7 +103,8 @@
         } else {
           prof = 0;
         }
-        const v = fijo + (fijo < 50 ? prof : -prof);
+        const q = roto(eje) ? prof + extra : 0;
+        const v = fijo + (fijo < 50 ? q : -q);
         pts.push(eje === 'arriba' || eje === 'abajo' ? [t, v] : [v, t]);
       }
       return pts;
@@ -117,10 +119,13 @@
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + d + '"/></svg>';
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
+  /* La foto llena todo el papel: el corte rasga la propia foto y deja
+     solo un filo blanco irregular (el alma del papel fotográfico). */
   function aplicarPapel(nodo, semilla, lados) {
-    const m = mascaraRota(semilla, lados);
-    nodo.style.webkitMaskImage = m;
-    nodo.style.maskImage = m;
+    const poner = (n, m) => { n.style.webkitMaskImage = m; n.style.maskImage = m; };
+    poner(nodo, mascaraRota(semilla, lados));
+    const img = nodo.querySelector('img');
+    if (img && lados.length) poner(img, mascaraRota(semilla + 7, lados, 0.9));
   }
 
   /* Estilos y tamaños del collage (se repiten en ciclo). */
@@ -204,7 +209,7 @@
     lugares: '#secLugares', itinerario: '#secItinerario', dress: '#secDress', regalos: '#secRegalos'
   };
   function fotosSueltas() {
-    const LADOS = { roto: ['arriba', 'der', 'abajo', 'izq'], 'roto-ab': ['arriba', 'abajo'], polaroid: [], cinta: ['arriba', 'abajo', 'der'] };
+    const LADOS = { roto: ['arriba', 'der', 'abajo', 'izq'], 'roto-ab': ['arriba', 'abajo'], polaroid: [], cinta: ['arriba', 'der', 'abajo', 'izq'] };
     (D.FOTOS_SUELTAS || []).forEach((f, i) => {
       const ancla = $(SECCIONES[f.despues] || '');
       if (!ancla || !f.src) return;
@@ -216,7 +221,6 @@
       marco.setAttribute('aria-label', 'Ver foto en grande');
       marco.style.setProperty('--giro', (lado === 'izq' ? -1 : 1) * (2 + (i % 2) * 1.5) + 'deg');
       const papel = el('span', 'papel');
-      if ((LADOS[estilo] || []).length) aplicarPapel(papel, 2000 + i * 131, LADOS[estilo]);
       const img = el('img');
       img.alt = 'Foto de ' + D.NOVIA + ' y ' + D.NOVIO;
       img.decoding = 'async';
@@ -225,6 +229,7 @@
       img.onerror = () => fig.remove();   /* si la foto no está, no queda hueco */
       img.src = f.src;
       papel.appendChild(img);
+      if ((LADOS[estilo] || []).length) aplicarPapel(papel, 2000 + i * 131, LADOS[estilo]);
       marco.appendChild(papel);
       marco.addEventListener('click', () => {
         $('#visorImg').src = f.src;
@@ -241,7 +246,7 @@
     fotosSueltas();
     fondos();
     if (D.FOTO_PORTADA) {
-      aplicarPapel($('#portadaPapel'), 4242, ['arriba', 'abajo', 'der']);
+      aplicarPapel($('#portadaPapel'), 4242, ['arriba', 'der', 'abajo', 'izq']);
       /* Si la foto no existe, la portada queda sin foto (sin imagen rota). */
       $('#portadaImg').onerror = () => {
         $('#portadaFoto').hidden = true;
@@ -270,7 +275,7 @@
       if (--pendientes === 0 && !visibles) $('#secGaleria').hidden = true;
       if (window.BodaFX) BodaFX.refrescar();
     };
-    const LADOS = { roto: ['arriba', 'der', 'abajo', 'izq'], 'roto-ab': ['arriba', 'abajo'], polaroid: [], cinta: ['arriba', 'abajo', 'der'] };
+    const LADOS = { roto: ['arriba', 'der', 'abajo', 'izq'], 'roto-ab': ['arriba', 'abajo'], polaroid: [], cinta: ['arriba', 'der', 'abajo', 'izq'] };
     lista.forEach((foto, i) => {
       const src = foto.src;
       const ciclo = ESTILOS_PAPEL[i % ESTILOS_PAPEL.length];
@@ -293,8 +298,8 @@
       img.onload = () => listo(true);
       img.onerror = () => { b.remove(); listo(false); };
       const papel = el('span', 'papel');
-      if (tipo.lados.length) aplicarPapel(papel, 1000 + i * 97, tipo.lados);
       papel.appendChild(img);
+      if (tipo.lados.length) aplicarPapel(papel, 1000 + i * 97, tipo.lados);
       b.appendChild(papel);
       b.addEventListener('click', () => {
         $('#visorImg').src = src;

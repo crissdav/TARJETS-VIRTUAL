@@ -173,7 +173,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .arco-linea.fina { stroke-width: .8; opacity: .5; }
 /* Foto de portada en papel rasgado */
 .portada-foto { width: 72%; aspect-ratio: 4 / 5; margin: 0 auto 22px; rotate: -1deg; filter: drop-shadow(0 14px 16px rgba(46, 66, 88, .25)) drop-shadow(0 2px 3px rgba(46, 66, 88, .15)); }
-.papel-portada { padding: 12px 10px 14px; }
+.papel.papel-portada { padding: 0; }
 .nombres { font-family: var(--f-script); font-weight: 400; color: var(--bosque); font-size: clamp(62.5px, 17.3vw, 106px); line-height: 1.05; }
 .nombres span { display: block; }
 .portada.con-foto .nombres { font-size: clamp(51px, 13.9vw, 81px); }
@@ -308,8 +308,10 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
-.papel img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.papel-roto-ab .papel { padding: 12px 6px; }
+.papel img { display: block; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+/* Papel rasgado: sin marco blanco, la foto llega hasta el corte */
+.papel-roto .papel, .papel-roto-ab .papel, .papel-cinta .papel { padding: 0; }
 .papel-polaroid .papel { padding: 9px 9px 34px; }
 /* Cinta adhesiva azul translúcida */
 .papel-cinta::after {

@@ -101,7 +101,7 @@ window.BODA = {
      despues: frase | cuenta | calendario | padres | lugares | itinerario | dress | regalos
      lado: izq | der · estilo: roto | roto-ab | polaroid | cinta · texto: opcional */
   FOTOS_SUELTAS: [
-    { src: 'fotos/foto-02.jpg', despues: 'frase', lado: 'izq', estilo: 'polaroid' },                        // beso sentados
+    { src: 'fotos/foto-02.jpg', despues: 'frase', lado: 'izq', estilo: 'roto' },                        // beso sentados
     { src: 'fotos/foto-01.jpg', despues: 'calendario', lado: 'der', estilo: 'roto', pos: 'center 60%' },    // junto al árbol
     { src: 'fotos/foto-03.jpg', despues: 'itinerario', lado: 'izq', estilo: 'cinta' }                      // caminando de la mano
   ],
