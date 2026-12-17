@@ -17,11 +17,11 @@ window.BODA = {
   NOVIO_COMPLETO: 'Pedro Eduardo Ríos Panduro',
   NOVIO: 'Pedro',
   /* Fecha y hora de la ceremonia (hora local, formato AAAA-MM-DDTHH:MM). */
-  FECHA: '2027-01-16T16:00',
+  FECHA: '2027-01-16T10:30',
   /* true mientras la hora no esté definida: se muestra «Hora por confirmar»
      y el evento se agenda como de todo el día. Ponlo en false al definirla. */
-  HORA_POR_CONFIRMAR: true,
-  CIUDAD: 'Ciudad por confirmar',         // ← CAMBIAR
+  HORA_POR_CONFIRMAR: false,
+  CIUDAD: 'Tingo María',
 
   FRASE: 'El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.',
   FRASE_AUTOR: 'Antoine de Saint-Exupéry',
@@ -33,27 +33,29 @@ window.BODA = {
 
   CEREMONIA: {
     TITULO: 'Ceremonia religiosa',
-    LUGAR: 'Lugar por confirmar',         // ← CAMBIAR
-    DIRECCION: 'Dirección por confirmar', // ← CAMBIAR
-    HORA: 'Hora por confirmar',           // ← CAMBIAR
-    MAPA: ''                              // ← CAMBIAR (enlace de Google Maps; vacío = sin botón «Cómo llegar»)
+    LUGAR: 'Iglesia Santa Teresita',
+    DIRECCION: 'Tingo María, Huánuco',
+    HORA: '10:30 a. m.',
+    MAPA: 'https://maps.app.goo.gl/vT5J7eaa2s4Gknvk8'
   },
   RECEPCION: {
     TITULO: 'Recepción',
-    LUGAR: 'Lugar por confirmar',         // ← CAMBIAR
-    DIRECCION: 'Dirección por confirmar', // ← CAMBIAR
-    HORA: 'Hora por confirmar',           // ← CAMBIAR
-    MAPA: ''                              // ← CAMBIAR
+    LUGAR: 'Roca y Bambú',
+    DIRECCION: 'Tingo María, Huánuco',
+    HORA: '2:00 p. m.',
+    MAPA: 'https://maps.app.goo.gl/DhyiueR5h1fKVQCj7'
   },
 
   /* Iconos disponibles: anillos, copas, cena, baile, pastel, luna, camara, musica */
+  /* hora vacía '' = se muestra sin hora (las horas se ajustan luego). */
   ITINERARIO: [
-    { hora: 'Hora por confirmar', titulo: 'Ceremonia', texto: 'Nos damos el sí', icono: 'anillos' },
-    { hora: 'Hora por confirmar', titulo: 'Recepción', texto: 'Brindis de bienvenida', icono: 'copas' },
-    { hora: 'Hora por confirmar', titulo: 'Cena', texto: 'Compartimos la mesa', icono: 'cena' },
-    { hora: 'Hora por confirmar', titulo: 'Primer baile', texto: 'Y abrimos la pista', icono: 'baile' },
-    { hora: 'Hora por confirmar', titulo: 'Pastel', texto: 'Un dulce momento', icono: 'pastel' },
-    { hora: 'Hora por confirmar', titulo: 'Despedida', texto: 'Gracias por venir', icono: 'luna' }
+    { hora: '10:30 a. m.', titulo: 'Ceremonia religiosa', texto: 'Nos damos el sí en la Iglesia Santa Teresita', icono: 'iglesia' },
+    { hora: '', titulo: 'Ceremonia civil', texto: 'Firmamos nuestro compromiso', icono: 'anillos' },
+    { hora: '2:00 p. m.', titulo: 'Recepción', texto: 'Brindis de bienvenida en Roca y Bambú', icono: 'copas' },
+    { hora: '', titulo: 'Almuerzo', texto: 'Compartimos la mesa', icono: 'cena' },
+    { hora: '', titulo: 'Primer baile', texto: 'Y abrimos la pista', icono: 'baile' },
+    { hora: '', titulo: 'Pastel', texto: 'Un dulce momento', icono: 'pastel' },
+    { hora: '', titulo: 'Despedida', texto: 'Gracias por venir', icono: 'luna' }
   ],
 
   DRESS_CODE: 'Formal',

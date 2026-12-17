@@ -481,7 +481,7 @@
       const ico = el('div', 'it-ico');
       ico.innerHTML = svgIcono(it.icono);
       const txt = el('div');
-      txt.appendChild(el('p', 'it-hora', it.hora || ''));
+      if (it.hora) txt.appendChild(el('p', 'it-hora', it.hora));   /* sin hora: solo título y texto */
       txt.appendChild(el('p', 'it-titulo', it.titulo || ''));
       if (it.texto) txt.appendChild(el('p', 'it-texto', it.texto));
       li.appendChild(ico);
