@@ -17,7 +17,7 @@ Son dos sitios estáticos que se publican en **Vercel** y guardan los datos en *
 | Tarjeta | https://boda-bianca-pedro.vercel.app/ (Vercel, proyecto `boda-bianca-pedro`) |
 | Panel | Vercel, proyecto `boda-bianca-pedro-lista` (Root Directory `boda/boda01/lista`) |
 | Usuario del panel | `listaboda.tarjetas@gmail.com`, el correo único de todas las bodas (`app_metadata` `{"panel":"boda","evento":"*"}`). Solo para iniciar sesión: no se verifica ni recibe correos |
-| WhatsApp que recibe las confirmaciones | +51 917 845 115 |
+| WhatsApp que recibe las confirmaciones | +51 913 670 737 |
 | Novios | **Bianca** Carolyn Sarmiento Céspedes & **Pedro** Eduardo Ríos Panduro |
 | Padres y padrinos | listos |
 | Regalos | BCP Soles, CCI y Yape (con botón Copiar) |
@@ -70,7 +70,7 @@ Para cambiar la contraseña más adelante: Authentication → Users → el usuar
 3. Al abrir su enlace, la tarjeta saluda al invitado por su nombre («Para Familia Rojas») y muestra cuántos lugares tiene reservados.
 4. El invitado responde **sí o no**, cuántas personas van (empieza en 1, hasta sus pases), el **nombre de cada acompañante** (un campo por persona extra, obligatorio) y un mensaje opcional. Queda guardado al instante en el panel.
 5. Si confirma, recibe un **pase QR** con su nombre y el número de personas, para descargar o guardar en el celular.
-6. Después, **Avisar por WhatsApp** abre un chat con los novios (+51 917 845 115) con la confirmación ya escrita. Es un aviso extra: la respuesta ya quedó guardada en el panel.
+6. Después, **Avisar por WhatsApp** abre un chat con los novios (+51 913 670 737) con la confirmación ya escrita. Es un aviso extra: la respuesta ya quedó guardada en el panel.
 7. Con `RSVP_ABIERTO: true`, quien no tiene enlace personal también puede confirmar escribiendo su nombre. En el panel aparece como *«se anotó desde la tarjeta»*.
 8. Si no hay conexión con Supabase, la tarjeta permite confirmar solo **por WhatsApp**.
 

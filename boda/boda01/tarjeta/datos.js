@@ -50,8 +50,8 @@ window.BODA = {
   /* hora vacía '' = se muestra sin hora (las horas se ajustan luego). */
   ITINERARIO: [
     { hora: '10:30 a. m.', titulo: 'Ceremonia religiosa', texto: 'Nos damos el sí en la Iglesia Santa Teresita', icono: 'iglesia' },
-    { hora: '', titulo: 'Ceremonia civil', texto: 'Firmamos nuestro compromiso', icono: 'anillos' },
     { hora: '2:00 p. m.', titulo: 'Recepción', texto: 'Brindis de bienvenida en Roca y Bambú', icono: 'copas' },
+    { hora: '3:00 p. m.', titulo: 'Ceremonia civil', texto: 'Firmamos nuestro compromiso en Roca y Bambú', icono: 'anillos' },
     { hora: '', titulo: 'Almuerzo', texto: 'Compartimos la mesa', icono: 'cena' },
     { hora: '', titulo: 'Primer baile', texto: 'Y abrimos la pista', icono: 'baile' },
     { hora: '', titulo: 'Pastel', texto: 'Un dulce momento', icono: 'pastel' },
@@ -74,7 +74,7 @@ window.BODA = {
   ],
 
   /* WhatsApp que recibe las confirmaciones (código de país + número, sin +). */
-  WHATSAPP: '51917845115',
+  WHATSAPP: '51913670737',
   /* Hasta cuándo se confirma (texto libre). */
   CONFIRMAR_ANTES: '31 de diciembre de 2026',
   /* Sin enlace personal, ¿cuántas personas puede confirmar alguien? */
